@@ -1,0 +1,67 @@
+{
+  "model": "claude-sonnet-5-6",
+  "lang": "pt",
+  "date": "2026-12-30",
+  "replies": {
+    "reasoning/stock-easy-1": {
+      "text": "Acompanhando o estoque passo a passo:\n\n| Passo | Acontecimento | Efeito | Estoque |\n|---|---|---|---|\n| Início | | | 45 |\n| 1 | Venda de 36 | aceita | 9 |\n| 2 | Venda de 9 | aceita (não é maior que o estoque) | 0 |\n| 3 | Devolução | metade de 9, arredondada para baixo: 4 | 4 |\n| 4 | Venda de 21 | recusada (21 > 4) | 4 |\n| 5 | Entrega de 31 | somada | 35 |\n| 6 | Venda de 16 | aceita | 19 |\n\nSobraram 19 unidades.\n\nRESPOSTA: 19",
+      "outputTokens": 248,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-2": {
+      "text": "Acompanhando o estoque, que começa em 37 unidades:\n\n| # | Acontecimento | Efeito | Estoque |\n|---|---|---|---|\n| 1 | Devolução | Não há venda aceita para devolver, então nada muda | 37 |\n| 2 | Entrega de 22 | +22 | 59 |\n| 3 | Entrega de 13 | +13 | 72 |\n| 4 | Entrega de 28 | +28 | 100 |\n| 5 | Entrega de 17 | +17 | 117 |\n| 6 | Devolução | Ainda não houve nenhuma venda, então nada muda | 117 |\n\nSobraram 117 unidades.\n\nRESPOSTA: 117",
+      "outputTokens": 241,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-3": {
+      "text": "Acompanhando o estoque passo a passo, a partir de 32 unidades:\n\n| Passo | Acontecimento | Efeito | Estoque |\n|---|---|---|---|\n| 1 | Venda de 25 | Aceita | 7 |\n| 2 | Venda de 19 | Recusada, pois 19 > 7 | 7 |\n| 3 | Devolução | Cancela metade da venda de 25, ou seja, 12 | 19 |\n| 4 | Devolução | A venda de 25 já foi devolvida e nada muda | 19 |\n| 5 | Venda de 23 | Recusada, pois 23 > 19 | 19 |\n| 6 | Entrega de 7 | Somada | 26 |\n\nNo passo 4, entendi que \"última venda aceita\" continua sendo a venda de 25, que não pode ser devolvida de novo. Não há outra venda aceita anterior.\n\nRESPOSTA: 26",
+      "outputTokens": 316,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-4": {
+      "text": "Acompanhando o estoque passo a passo, a partir de 54 unidades:\n\n| Passo | Acontecimento | Resultado | Estoque |\n|---|---|---|---|\n| 1 | Venda de 27 | aceita | 54 − 27 = 27 |\n| 2 | Venda de 31 | recusada, pois 31 > 27 | 27 |\n| 3 | Devolução | a última venda aceita é a de 27; metade arredondada para baixo é 13 | 27 + 13 = 40 |\n| 4 | Venda de 20 | aceita | 40 − 20 = 20 |\n| 5 | Venda de 34 | recusada, pois 34 > 20 | 20 |\n| 6 | Venda de 34 | recusada, pois 34 > 20 | 20 |\n\nSobraram 20 unidades.\n\nRESPOSTA: 20",
+      "outputTokens": 293,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-1": {
+      "text": "A loja termina com **22 unidades**.\n\n| Nº | Acontecimento | Resultado | Estoque |\n|---|---|---|---|\n| Início | | | 48 |\n| 1 | Devolução | Não há venda para devolver | 48 |\n| 2 | Venda de 17 | Aceita | 31 |\n| 3 | Devolução | Volta metade de 17, ou seja, 8 | 39 |\n| 4 | Venda de 18 | Aceita | 21 |\n| 5 | Devolução | Volta metade de 18, ou seja, 9 | 30 |\n| 6 | Devolução | A última venda já foi devolvida, nada muda | 30 |\n| 7 | Venda de 8 | Aceita | 22 |\n| 8 a 11 | Vendas de 28, 44, 29 e 31 | Recusadas | 22 |\n| 12 | Venda de 19 | Aceita | 3 |\n| 13 | Venda de 15 | Recusada | 3 |\n| 14 | Entrega de 19 | Somada | 22 |\n| 15 | Venda de 43 | Recusada | 22 |\n\nRESPOSTA: 22",
+      "outputTokens": 650,
+      "thinkingTokens": 256
+    },
+    "reasoning/stock-medium-2": {
+      "text": "Acompanhando o estoque e a última venda aceita que ainda pode ser devolvida:\n\n| # | Acontecimento | Estoque | Observação |\n|---|---|---|---|\n| Início | | 33 | |\n| 1 | Entrega de 28 | 61 | |\n| 2 | Entrega de 32 | 93 | |\n| 3 | Venda de 25 | 68 | aceita |\n| 4 | Devolução | 80 | devolve metade de 25, ou seja, 12 |\n| 5 | Venda de 8 | 72 | aceita |\n| 6 | Venda de 45 | 27 | aceita |\n| 7 | Venda de 13 | 14 | aceita |\n| 8 | Devolução | 20 | devolve metade de 13, ou seja, 6 |\n| 9 | Entrega de 18 | 38 | |\n| 10 | Devolução | 38 | sem efeito |\n| 11 | Devolução | 38 | sem efeito |\n| 12 | Entrega de 29 | 67 | |\n| 13 | Devolução | 67 | sem efeito |\n| 14 | Entrega de 9 | 76 | |\n| 15 | Devolução | 76 | sem efeito |\n\nNas devoluções 10, 11, 13 e 15, interpretei que a \"última venda aceita\" é a venda de 13, que já foi devolvida. Por isso elas não mudam nada, e a devolução não passa para uma venda anterior.\n\nRESPOSTA: 76",
+      "outputTokens": 505,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-3": {
+      "text": "Acompanhando o estoque passo a passo (início: 52):\n\n| # | Acontecimento | Estoque |\n|---|---|---|\n| 1 | Venda de 6 | 46 |\n| 2 | Entrega de 25 | 71 |\n| 3 | Entrega de 15 | 86 |\n| 4 | Entrega de 5 | 91 |\n| 5 | Entrega de 26 | 117 |\n| 6 | Venda de 39 | 78 |\n| 7 | Entrega de 13 | 91 |\n| 8 | Venda de 36 | 55 |\n| 9 | Devolução da venda de 36 (+18) | 73 |\n| 10 | Venda de 14 | 59 |\n| 11 | Venda de 23 | 36 |\n| 12 | Devolução da venda de 23 (+11) | 47 |\n| 13 | Devolução: a última venda aceita (23) já foi devolvida | 47 |\n| 14 | Entrega de 27 | 74 |\n| 15 | Venda de 45 | 29 |\n\nNo passo 13, interpretei que \"última venda aceita\" continua sendo a de 23, que não pode ser devolvida de novo. Por isso, a devolução não passa para a venda anterior, a de 14.\n\nRESPOSTA: 29",
+      "outputTokens": 434,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-4": {
+      "text": "Acompanhando o estoque e a última venda aceita que ainda pode ser devolvida:\n\n| Nº | Acontecimento | Resultado | Estoque |\n|---|---|---|---|\n| início | | | 36 |\n| 1 | Venda de 33 | aceita | 3 |\n| 2 | Venda de 16 | recusada | 3 |\n| 3 | Venda de 8 | recusada | 3 |\n| 4 | Entrega de 30 | somada | 33 |\n| 5 | Devolução | metade de 33, ou seja, +16 | 49 |\n| 6 | Venda de 25 | aceita | 24 |\n| 7 | Venda de 22 | aceita | 2 |\n| 8 | Devolução | metade de 22, ou seja, +11 | 13 |\n| 9 | Entrega de 16 | somada | 29 |\n| 10 | Devolução | ver abaixo | 29 |\n| 11 | Venda de 34 | recusada | 29 |\n| 12 | Venda de 42 | recusada | 29 |\n| 13 | Venda de 15 | aceita | 14 |\n| 14 | Devolução | metade de 15, ou seja, +7 | 21 |\n| 15 | Entrega de 29 | somada | 50 |\n\n**Sobre o passo 10:** a regra diz que a devolução cancela a \"última venda aceita\". Essa venda é a de 22, que já foi devolvida e não pode ser devolvida de novo. Por isso a devolução não muda nada, e não passa para a venda anterior, de 25.\n\nRESPOSTA: 50",
+      "outputTokens": 539,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-hard-1": {
+      "text": "Acompanhei o estoque passo a passo. Uma devolução só tem efeito se a última venda aceita ainda não foi devolvida; ela não passa para vendas anteriores.\n\n| Eventos | O que acontece | Estoque |\n|---|---|---|\n| 1 | Devolução sem venda anterior | 50 |\n| 2–3 | Venda de 10, devolução de 5 | 45 |\n| 4–6 | Entregas de 24 e 36; a devolução não tem efeito | 105 |\n| 7–8 | Venda de 30, devolução de 15 | 90 |\n| 9–13 | −10, +11, −13, −29, +22 | 71 |\n| 14–17 | Devolução de 14 (metade de 29); as outras três não têm efeito | 85 |\n| 18–19 | Vendas de 37 e 42 | 6 |\n| 20–24 | Só a venda de 6 é aceita | 0 |\n| 25–28 | +29, −21, +31, +16 | 55 |\n| 29–31 | Venda de 39 aceita, venda de 42 recusada, entrega de 9 | 25 |\n| 32–35 | Só a venda de 7 é aceita | 18 |\n| 36–38 | Devolução de 3 (metade de 7); as outras duas não têm efeito | 21 |\n| 39–40 | Vendas de 42 e 45 recusadas | 21 |\n\nRESPOSTA: 21",
+      "outputTokens": 960,
+      "thinkingTokens": 472
+    },
+    "reasoning/stock-hard-2": {
+      "text": "Acompanhando o estoque, que começa em 35:\n\n| Acontecimentos | O que ocorre | Estoque |\n|---|---|---|\n| 1–3 | +5, venda de 27, +40 | 53 |\n| 4–5 | vendas de 18 e 35 | 0 |\n| 6–14 | todas as vendas recusadas | 0 |\n| 15–16 | +34, venda de 29 | 5 |\n| 17 | devolução de 14 (metade de 29) | 19 |\n| 18 | a venda de 29 já foi devolvida, então nada muda | 19 |\n| 19–20 | venda de 18, devolução de 9 | 10 |\n| 21–22 | vendas recusadas | 10 |\n| 23–25 | +6, +9, venda de 12 | 13 |\n| 26–29 | vendas recusadas | 13 |\n| 30–31 | +18, venda de 41 recusada | 31 |\n| 32–33 | venda de 25, venda de 12 recusada | 6 |\n| 34 | devolução de 12 (metade de 25) | 18 |\n| 35–37 | +7, +10, +17 | 52 |\n| 38–40 | venda de 30, venda de 41 recusada, venda de 22 | 0 |\n\nNo acontecimento 18, entendi que a devolução não passa para uma venda anterior, porque a última venda aceita continua sendo a de 29.\n\nRESPOSTA: 0",
+      "outputTokens": 960,
+      "thinkingTokens": 474
+    },
+    "reasoning/stock-hard-3": {
+      "text": "Acompanhando o estoque a cada acontecimento (a devolução usa só a última venda aceita; se ela já foi devolvida, nada muda):\n\n| Nº | Acontecimento | Estoque |\n|---|---|---|\n| Início | — | 58 |\n| 1 | Devolução sem venda anterior | 58 |\n| 2 | Venda de 35 | 23 |\n| 3 | Venda de 41, recusada | 23 |\n| 4 | Devolução (+17) | 40 |\n| 5–6 | Entrega de 16, venda de 5 | 51 |\n| 7–8 | Venda de 38, entrega de 11 | 24 |\n| 9 | Devolução (+19) | 43 |\n| 10 | Devolução repetida, sem efeito | 43 |\n| 11–12 | Venda de 40, entrega de 7 | 10 |\n| 13–14 | Vendas de 21 e 34, recusadas | 10 |\n| 15–17 | Entrega de 32, venda de 36, venda de 16 recusada | 6 |\n| 18 | Devolução (+18) | 24 |\n| 19–21 | Entrega de 15, venda de 45 recusada, entrega de 5 | 44 |\n| 22–23 | Venda de 25, entrega de 17 | 36 |\n| 24 | Devolução (+12) | 48 |\n| 25–27 | Entrega de 26, vendas de 32 e 33 | 9 |\n| 28–29 | Venda de 14 recusada, venda de 6 | 3 |\n| 30–32 | Vendas de 13, 26 e 13, recusadas | 3 |\n| 33–35 | Entrega de 39, venda de 21, entrega de 33 | 54 |\n| 36 | Devolução (+10) | 64 |\n| 37–38 | Entrega de 33, venda de 40 | 57 |\n| 39 | Devolução (+20) | 77 |\n| 40 | Venda de 31 | 46 |\n\nRESPOSTA: 46",
+      "outputTokens": 1207,
+      "thinkingTokens": 524
+    },
+    "reasoning/stock-hard-4": {
+      "text": "Segui o estoque acontecimento por acontecimento. Entendi que a devolução vale sempre para a última venda aceita. Se essa venda já foi devolvida, uma nova devolução não muda nada e não passa para uma venda anterior.\n\n| Acontecimentos | Movimento | Estoque |\n|---|---|---|\n| 1–2 | devolução sem efeito; +33 | 82 |\n| 3–4 | −27, −28 | 27 |\n| 5–6 | +16, +34 | 77 |\n| 7–9 | −39; devolução +19; sem efeito | 57 |\n| 10–11 | −13; devolução +6 | 50 |\n| 12–15 | −32; 45 e 39 recusadas; −17 | 1 |\n| 16–18 | +10; devolução +8; sem efeito | 19 |\n| 19–21 | +12; duas devoluções sem efeito | 31 |\n| 22–25 | −7; 42 e 39 recusadas; −22 | 2 |\n| 26–28 | +14; 21 recusada; +23 | 39 |\n| 29 | devolução +11 | 50 |\n| 30–32 | −30; devolução +15; sem efeito | 35 |\n| 33–34 | 39 recusada; devolução sem efeito | 35 |\n| 35–37 | −5; +17, +18 | 65 |\n| 38–39 | −31; devolução +15 | 49 |\n| 40 | −18 | 31 |\n\nRESPOSTA: 31",
+      "outputTokens": 1060,
+      "thinkingTokens": 554
+    }
+  }
+}

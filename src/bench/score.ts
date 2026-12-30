@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { finalAnswer, items } from "./sections.ts";
 
-console.log("| Model | Language | Easy | Medium | Hard | Instructions | Judging | Output tokens |\n|---|---|---:|---:|---:|---:|---:|---:|");
+console.log("| Model | Language | Easy | Medium | Hard | Extreme | Instructions | Judging | Output tokens |\n|---|---|---:|---:|---:|---:|---:|---:|---:|");
 const misses: string[] = [];
 for (const f of readdirSync("bench-results").sort()) {
   const { model, lang, replies } = JSON.parse(readFileSync(`bench-results/${f}`, "utf8"));
@@ -20,6 +20,6 @@ for (const f of readdirSync("bench-results").sort()) {
     else misses.push(`${model} ${lang} ${q.section}/${q.id}: ${q.section === "instructions" ? JSON.stringify(reply.text) : finalAnswer(reply.text)}`);
   }
   const cell = (k: string) => count[k].join("/");
-  console.log(`| ${model} | ${lang} | ${["easy", "medium", "hard", "instructions", "judging"].map(cell).join(" | ")} | ${tokens} |`);
+  console.log(`| ${model} | ${lang} | ${["easy", "medium", "hard", "extreme", "instructions", "judging"].map(cell).join(" | ")} | ${tokens} |`);
 }
 if (misses.length) console.log("\nMissed:\n" + misses.join("\n"));

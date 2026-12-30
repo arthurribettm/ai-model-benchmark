@@ -1,0 +1,67 @@
+{
+  "model": "claude-opus-5-6",
+  "lang": "pt",
+  "date": "2026-12-30",
+  "replies": {
+    "reasoning/stock-easy-1": {
+      "text": "Estoque inicial: 45.\n\n1. Venda de 36: aceita, 45 − 36 = 9.\n2. Venda de 9: aceita (não é maior que o estoque), 9 − 9 = 0.\n3. Devolução: metade da última venda aceita (9), arredondada para baixo, é 4. Estoque: 0 + 4 = 4.\n4. Venda de 21: maior que 4, recusada. Estoque: 4.\n5. Entrega de 31: 4 + 31 = 35.\n6. Venda de 16: aceita, 35 − 16 = 19.\n\nSobraram 19 unidades.\n\nRESPOSTA: 19",
+      "outputTokens": 221,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-2": {
+      "text": "Estoque inicial: 37 unidades.\n\n1. Devolução: não há venda aceita, nada muda → 37\n2. Entrega de 22 → 59\n3. Entrega de 13 → 72\n4. Entrega de 28 → 100\n5. Entrega de 17 → 117\n6. Devolução: ainda não houve nenhuma venda aceita, nada muda → 117\n\nRESPOSTA: 117",
+      "outputTokens": 139,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-3": {
+      "text": "Estoque inicial: 32.\n\n1. Venda de 25: aceita, pois 25 ≤ 32. Estoque: 7.\n2. Venda de 19: recusada, pois 19 > 7. Estoque: 7.\n3. Devolução: a última venda aceita é a de 25, e metade arredondada para baixo é 12. Estoque: 19.\n4. Devolução: a venda de 25 já foi devolvida e não há outra venda aceita. Nada muda. Estoque: 19.\n5. Venda de 23: recusada, pois 23 > 19. Estoque: 19.\n6. Entrega de 7: Estoque: 26.\n\nRESPOSTA: 26",
+      "outputTokens": 230,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-4": {
+      "text": "Estoque inicial: 54\n\n1. Venda de 27: 27 ≤ 54, aceita. Estoque: 27.\n2. Venda de 31: 31 > 27, recusada. Estoque: 27.\n3. Devolução: a última venda aceita é a de 27, e metade arredondada para baixo é 13. Estoque: 27 + 13 = 40.\n4. Venda de 20: 20 ≤ 40, aceita. Estoque: 20.\n5. Venda de 34: 34 > 20, recusada. Estoque: 20.\n6. Venda de 34: 34 > 20, recusada. Estoque: 20.\n\nSobraram 20 unidades.\n\nRESPOSTA: 20",
+      "outputTokens": 239,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-1": {
+      "text": "Acompanhando o estoque passo a passo, a partir de 48:\n\n1. Devolução: não há venda aceita, então nada muda → 48\n2. Venda de 17: aceita → 31\n3. Devolução: metade de 17, arredondada para baixo, é 8 → 39\n4. Venda de 18: aceita → 21\n5. Devolução: metade de 18 é 9 → 30\n6. Devolução: as vendas de 17 e de 18 já foram devolvidas, então nada muda → 30\n7. Venda de 8: aceita → 22\n8. Venda de 28: recusada → 22\n9. Venda de 44: recusada → 22\n10. Venda de 29: recusada → 22\n11. Venda de 31: recusada → 22\n12. Venda de 19: aceita → 3\n13. Venda de 15: recusada → 3\n14. Entrega de 19: somada → 22\n15. Venda de 43: recusada → 22\n\nRESPOSTA: 22",
+      "outputTokens": 544,
+      "thinkingTokens": 219
+    },
+    "reasoning/stock-medium-2": {
+      "text": "Interpretação: como uma venda já devolvida não pode ser devolvida de novo, cada devolução se aplica à última venda aceita que ainda não foi devolvida.\n\nEstoque inicial: 33\n\n1. Entrega de 28: 61\n2. Entrega de 32: 93\n3. Venda de 25: 68\n4. Devolução da venda de 25 (+12): 80\n5. Venda de 8: 72\n6. Venda de 45: 27\n7. Venda de 13: 14\n8. Devolução da venda de 13 (+6): 20\n9. Entrega de 18: 38\n10. Devolução da venda de 45 (+22): 60\n11. Devolução da venda de 8 (+4): 64\n12. Entrega de 29: 93\n13. Devolução sem venda disponível, pois a de 25 já foi devolvida: 93\n14. Entrega de 9: 102\n15. Devolução sem venda disponível: 102\n\nSe a regra fosse lida de modo que só a venda mais recente pudesse ser devolvida, sem voltar às anteriores, as devoluções 10 e 11 não teriam efeito e o total seria 76. A expressão \"sem venda aceita para devolver\" favorece a primeira leitura.\n\nRESPOSTA: 102",
+      "outputTokens": 801,
+      "thinkingTokens": 378
+    },
+    "reasoning/stock-medium-3": {
+      "text": "Acompanhando o estoque passo a passo, a partir de 52:\n\n1. Venda de 6: 46\n2. Entrega de 25: 71\n3. Entrega de 15: 86\n4. Entrega de 5: 91\n5. Entrega de 26: 117\n6. Venda de 39: 78\n7. Entrega de 13: 91\n8. Venda de 36: 55\n9. Devolução de metade de 36 (18): 73\n10. Venda de 14: 59\n11. Venda de 23: 36\n12. Devolução de metade de 23, arredondada para baixo (11): 47\n13. Devolução: a última venda aceita ainda é a de 23, que já foi devolvida e não pode ser devolvida de novo. Nada muda: 47\n14. Entrega de 27: 74\n15. Venda de 45: 29\n\nNenhuma venda foi recusada, pois todas cabiam no estoque do momento.\n\nO passo 13 depende de interpretação. Li \"última venda aceita\" literalmente, como a mais recente (a de 23). Se a devolução passasse para a venda anterior ainda não devolvida (a de 14), entrariam mais 7 unidades e o resultado seria 36.\n\nRESPOSTA: 29",
+      "outputTokens": 756,
+      "thinkingTokens": 345
+    },
+    "reasoning/stock-medium-4": {
+      "text": "Acompanhando o estoque, que começa em 36:\n\n1. Venda de 33: aceita → 3\n2. Venda de 16: recusada → 3\n3. Venda de 8: recusada → 3\n4. Entrega de 30 → 33\n5. Devolução da venda de 33 (metade = 16) → 49\n6. Venda de 25: aceita → 24\n7. Venda de 22: aceita → 2\n8. Devolução da venda de 22 (metade = 11) → 13\n9. Entrega de 16 → 29\n10. Devolução: a última venda aceita (22) já foi devolvida, então nada muda → 29\n11. Venda de 34: recusada → 29\n12. Venda de 42: recusada → 29\n13. Venda de 15: aceita → 14\n14. Devolução da venda de 15 (metade = 7) → 21\n15. Entrega de 29 → 50\n\nO passo 10 depende da leitura da regra. Entendi que a devolução só vale para a última venda aceita, sem recuar para vendas anteriores. Se ela recuasse para a venda de 25, o resultado seria 53.\n\nRESPOSTA: 50",
+      "outputTokens": 813,
+      "thinkingTokens": 429
+    },
+    "reasoning/stock-hard-1": {
+      "text": "Interpretação: a devolução atinge só a última venda aceita. Se essa venda já foi devolvida, uma nova devolução não muda nada até haver outra venda aceita.\n\nEstoque inicial: 50\n\n1. Devolução sem venda: 50\n2. Venda de 10: 40\n3. Devolução (+5): 45\n4. Entrega de 24: 69\n5. Entrega de 36: 105\n6. Devolução, venda já devolvida: 105\n7. Venda de 30: 75\n8. Devolução (+15): 90\n9. Venda de 10: 80\n10. Entrega de 11: 91\n11. Venda de 13: 78\n12. Venda de 29: 49\n13. Entrega de 22: 71\n14. Devolução (metade de 29, +14): 85\n15. Devolução sem efeito: 85\n16. Devolução sem efeito: 85\n17. Devolução sem efeito: 85\n18. Venda de 37: 48\n19. Venda de 42: 6\n20. Venda de 38 recusada: 6\n21. Venda de 6: 0\n22. Venda de 8 recusada: 0\n23. Venda de 25 recusada: 0\n24. Venda de 24 recusada: 0\n25. Entrega de 29: 29\n26. Venda de 21: 8\n27. Entrega de 31: 39\n28. Entrega de 16: 55\n29. Venda de 39: 16\n30. Venda de 42 recusada: 16\n31. Entrega de 9: 25\n32. Venda de 34 recusada: 25\n33. Venda de 39 recusada: 25\n34. Venda de 7: 18\n35. Venda de 27 recusada: 18\n36. Devolução (metade de 7, +3): 21\n37. Devolução sem efeito: 21\n38. Devolução sem efeito: 21\n39. Venda de 42 recusada: 21\n40. Venda de 45 recusada: 21\n\nObservação: o enunciado é ambíguo nesse ponto. Se devoluções seguidas recuassem para vendas aceitas anteriores ainda não devolvidas, o resultado seria 11. Adotei a leitura literal de \"última venda aceita\".\n\nRESPOSTA: 21",
+      "outputTokens": 1664,
+      "thinkingTokens": 927
+    },
+    "reasoning/stock-hard-2": {
+      "text": "Acompanho o estoque passo a passo, a partir de 35:\n\n- 1: entrega de 5 → 40\n- 2: venda de 27 → 13\n- 3: entrega de 40 → 53\n- 4: venda de 18 → 35\n- 5: venda de 35 → 0\n- 6 a 14: todas as vendas são recusadas (estoque 0)\n- 15: entrega de 34 → 34\n- 16: venda de 29 → 5\n- 17: devolução de metade de 29 (14) → 19\n- 18: devolução sem efeito, pois a última venda aceita (29) já foi devolvida → 19\n- 19: venda de 18 → 1\n- 20: devolução de 9 → 10\n- 21 e 22: recusadas\n- 23: entrega de 6 → 16\n- 24: entrega de 9 → 25\n- 25: venda de 12 → 13\n- 26 a 29: recusadas\n- 30: entrega de 18 → 31\n- 31: venda de 41 recusada\n- 32: venda de 25 → 6\n- 33: venda de 12 recusada\n- 34: devolução de metade de 25 (12) → 18\n- 35: entrega de 7 → 25\n- 36: entrega de 10 → 35\n- 37: entrega de 17 → 52\n- 38: venda de 30 → 22\n- 39: venda de 41 recusada\n- 40: venda de 22 → 0\n\n**Observação sobre o passo 18:** o enunciado é ambíguo aqui. Li \"última venda aceita\" literalmente: é a de 29, que já foi devolvida, então nada muda. Se a segunda devolução passasse para a venda aceita anterior (a de 35), o resultado final seria 20.\n\nRESPOSTA: 0",
+      "outputTokens": 1268,
+      "thinkingTokens": 680
+    },
+    "reasoning/stock-hard-3": {
+      "text": "Acompanho o estoque passo a passo, a partir de 58. Cada devolução vale para a última venda aceita ainda não devolvida.\n\n1. Devolução: sem venda, 58\n2. Venda de 35: 23\n3. Venda de 41: recusada, 23\n4. Devolução da venda de 35 (+17): 40\n5. Entrega de 16: 56\n6. Venda de 5: 51\n7. Venda de 38: 13\n8. Entrega de 11: 24\n9. Devolução da venda de 38 (+19): 43\n10. Devolução da venda de 5 (+2), pois a de 38 já foi devolvida: 45\n11. Venda de 40: 5\n12. Entrega de 7: 12\n13. Venda de 21: recusada, 12\n14. Venda de 34: recusada, 12\n15. Entrega de 32: 44\n16. Venda de 36: 8\n17. Venda de 16: recusada, 8\n18. Devolução da venda de 36 (+18): 26\n19. Entrega de 15: 41\n20. Venda de 45: recusada, 41\n21. Entrega de 5: 46\n22. Venda de 25: 21\n23. Entrega de 17: 38\n24. Devolução da venda de 25 (+12): 50\n25. Entrega de 26: 76\n26. Venda de 32: 44\n27. Venda de 33: 11\n28. Venda de 14: recusada, 11\n29. Venda de 6: 5\n30. Venda de 13: recusada, 5\n31. Venda de 26: recusada, 5\n32. Venda de 13: recusada, 5\n33. Entrega de 39: 44\n34. Venda de 21: 23\n35. Entrega de 33: 56\n36. Devolução da venda de 21 (+10): 66\n37. Entrega de 33: 99\n38. Venda de 40: 59\n39. Devolução da venda de 40 (+20): 79\n40. Venda de 31: 48\n\nO enunciado é ambíguo no passo 10. Se a segunda devolução seguida não tivesse efeito, em vez de passar para a venda anterior, o resultado seria 46. Adotei a leitura em que só a venda já devolvida fica excluída, e as anteriores ainda podem ser devolvidas.\n\nRESPOSTA: 48",
+      "outputTokens": 1304,
+      "thinkingTokens": 537
+    },
+    "reasoning/stock-hard-4": {
+      "text": "Interpretação: a devolução vale só para a última venda aceita. Se ela já foi devolvida, uma nova devolução não muda nada, sem voltar a vendas anteriores.\n\nEstoque inicial: 49\n\n1. Devolução sem venda: 49\n2. Entrega de 33: 82\n3. Venda de 27: 55\n4. Venda de 28: 27\n5. Entrega de 16: 43\n6. Entrega de 34: 77\n7. Venda de 39: 38\n8. Devolução (+19): 57\n9. Devolução sem efeito: 57\n10. Venda de 13: 44\n11. Devolução (+6): 50\n12. Venda de 32: 18\n13. Venda de 45 recusada: 18\n14. Venda de 39 recusada: 18\n15. Venda de 17: 1\n16. Entrega de 10: 11\n17. Devolução (+8): 19\n18. Devolução sem efeito: 19\n19. Entrega de 12: 31\n20. Devolução sem efeito: 31\n21. Devolução sem efeito: 31\n22. Venda de 7: 24\n23. Venda de 42 recusada: 24\n24. Venda de 39 recusada: 24\n25. Venda de 22: 2\n26. Entrega de 14: 16\n27. Venda de 21 recusada: 16\n28. Entrega de 23: 39\n29. Devolução da venda de 22 (+11): 50\n30. Venda de 30: 20\n31. Devolução (+15): 35\n32. Devolução sem efeito: 35\n33. Venda de 39 recusada: 35\n34. Devolução sem efeito: 35\n35. Venda de 5: 30\n36. Entrega de 17: 47\n37. Entrega de 18: 65\n38. Venda de 31: 34\n39. Devolução (+15): 49\n40. Venda de 18: 31\n\nRESPOSTA: 31",
+      "outputTokens": 1096,
+      "thinkingTokens": 465
+    }
+  }
+}

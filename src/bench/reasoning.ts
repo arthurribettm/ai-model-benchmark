@@ -1,7 +1,7 @@
 // Reasoning problems made by code. The answer key is computed, never written by an AI.
 import type { Lang } from "../types.ts";
 
-export type Level = "easy" | "medium" | "hard";
+export type Level = "easy" | "medium" | "hard" | "extreme";
 export interface Problem { id: string; kind: string; level: Level; text: Record<Lang, string>; answer: string }
 
 const LEVELS: Level[] = ["easy", "medium", "hard"];
@@ -28,7 +28,7 @@ function shuffle<T>(r: Rng, list: readonly T[]): T[] {
 // 1. Who ends up with what, after many swaps, some of them conditional.
 const COLORS = [["red", "vermelha"], ["blue", "azul"], ["green", "verde"], ["yellow", "amarela"], ["white", "branca"]] as const;
 export function swaps(r: Rng, level: Level) {
-  const steps = { easy: 5, medium: 15, hard: 45 }[level];
+  const steps = { easy: 5, medium: 15, hard: 45, extreme: 200 }[level];
   const who = PEOPLE.slice(0, 5);
   const has = new Map(who.map((p, i) => [p, i]));
   const en = who.map((p, i) => `${p} has the ${COLORS[i][0]} ball.`), pt = who.map((p, i) => `${p} está com a bola ${COLORS[i][1]}.`);
@@ -63,7 +63,7 @@ export function orders(people: string[]): Map<string, number>[] {
   return out;
 }
 export function line(r: Rng, level: Level) {
-  const people = PEOPLE.slice(0, { easy: 4, medium: 6, hard: 8 }[level]);
+  const people = PEOPLE.slice(0, { easy: 4, medium: 6, hard: 8, extreme: 8 }[level]);
   const real = new Map(shuffle(r, people).map((p, i) => [p, i + 1]));
   const all = orders(people);
   const clue = (): Clue => {
@@ -98,10 +98,10 @@ export function line(r: Rng, level: Level) {
 
 // 3. A stock count where each line depends on the ones before it.
 export function stock(r: Rng, level: Level) {
-  const lines = { easy: 6, medium: 15, hard: 40 }[level];
+  const lines = { easy: 6, medium: 15, hard: 40, extreme: 200 }[level];
   let now = int(r, 30, 60), lastSale = 0;
-  const en = [`A store starts with ${now} units. Rules:`, "- A sale larger than the current stock is refused and changes nothing.", "- A return cancels half of the last accepted sale, rounded down. That sale cannot be returned again. With no accepted sale left to return, a return changes nothing.", "- A delivery is always added.", "Events:"];
-  const pt = [`Uma loja começa com ${now} unidades. Regras:`, "- Uma venda maior que o estoque do momento é recusada e não muda nada.", "- Uma devolução cancela metade da última venda aceita, arredondada para baixo. Essa venda não pode ser devolvida de novo. Sem venda aceita para devolver, a devolução não muda nada.", "- Uma entrega é sempre somada.", "Acontecimentos:"];
+  const en = [`A store starts with ${now} units. Rules:`, "- A sale larger than the current stock is refused and changes nothing.", "- A return adds back half of the last accepted sale, rounded down. But if there was already another return after that sale, or no sale was accepted yet, the return changes nothing.", "- A delivery is always added.", "Events:"];
+  const pt = [`Uma loja começa com ${now} unidades. Regras:`, "- Uma venda maior que o estoque do momento é recusada e não muda nada.", "- Uma devolução soma de volta metade da última venda aceita, arredondada para baixo. Mas, se já houve outra devolução depois dessa venda, ou se nenhuma venda foi aceita ainda, a devolução não muda nada.", "- Uma entrega é sempre somada.", "Acontecimentos:"];
   for (let i = 1; i <= lines; i++) {
     const x = r();
     if (x < 0.55) {
@@ -129,5 +129,12 @@ export function reasoningExam(seed = 2026, each = 4): Problem[] {
         const { text, answer } = make(r, level);
         out.push({ id: `${kind}-${level}-${i}`, kind, level, text, answer });
       }
+  // "line" stays out of this level: checking every order of 9 or more people gets slow.
+  const more = random(seed + 1);
+  for (const [kind, make] of Object.entries({ swaps, stock }))
+    for (let i = 1; i <= each; i++) {
+      const { text, answer } = make(more, "extreme");
+      out.push({ id: `${kind}-extreme-${i}`, kind, level: "extreme", text, answer });
+    }
   return out;
 }

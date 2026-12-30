@@ -9,7 +9,7 @@ const exam = reasoningExam();
 test("the same seed gives the same exam, and another seed gives another", () => {
   assert.deepEqual(reasoningExam(), exam);
   assert.notDeepEqual(reasoningExam(1), exam);
-  assert.equal(exam.length, 36);
+  assert.equal(exam.length, 44);
 });
 
 // These two read the text the model sees and solve it again, without using the generator's own state.
@@ -43,7 +43,7 @@ test("stock: solving from the text gives the same answer, in both languages", ()
       else if (/Return|Devol/.test(m[1])) { now += Math.floor(last / 2); last = 0; }
       else now += q;
     }
-    assert.equal(seen, { easy: 6, medium: 15, hard: 40 }[p.level]);
+    assert.equal(seen, { easy: 6, medium: 15, hard: 40, extreme: 200 }[p.level]);
     assert.equal(String(now), p.answer, p.id);
   }
 });
@@ -83,5 +83,5 @@ test("judging has 4 of each answer, and the final answer is read from the last l
   for (const k of ["A", "B", "both_wrong"]) assert.equal(judging.filter((j) => j.answer === k).length, 4);
   assert.equal(finalAnswer("ANSWER: Ana\nwait\n**ANSWER: Bruno.**"), "bruno");
   assert.equal(finalAnswer("Bruno"), null);
-  assert.equal(items("en").length, 60);
+  assert.equal(items("en").length, 68);
 });
