@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml)
 
+**Este é um piloto.** Um estudo maior, com o plano escrito antes de qualquer teste, está sendo preparado.
+
 Um benchmark pequeno que fiz para comparar modelos de IA no trabalho que me interessa: raciocinar, seguir instruções, avaliar respostas e achar defeitos. Todas as perguntas existem em inglês e português.
 
 Primeira disputa: Claude Opus 5.6 contra Claude Sonnet 5.6.
@@ -41,7 +43,7 @@ Na parte dos defeitos, testei dois formatos. Na primeira vez, o modelo tinha que
 >
 > **Sonnet:** `not_a_bug` (não é defeito). "O cupom de 10% sobre os R$ 80 de produtos dá R$ 8 de desconto, e R$ 72 mais R$ 20 de frete é R$ 92, não R$ 90."
 
-Ele teve que se comprometer com uma resposta antes de fazer a conta. Se um programa lê só o veredito, o defeito passa.
+Se um programa lê só o veredito, o defeito passa. Primeiro achei que a causa era ter que responder antes de fazer a conta. Não posso afirmar isso: o Sonnet consegue raciocinar sem mostrar antes de escrever, e eu não registrei isso aqui.
 
 **O que eu tiro disso:** quando uma IA confere algo para você, peça o motivo antes do veredito, e guarde os dois.
 

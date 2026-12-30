@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml)
 
+**This is a pilot.** A larger study, with a plan written before any test, is being prepared.
+
 A small benchmark I made to compare AI models at the work I care about: reasoning, following instructions, judging answers and finding bugs. Every question exists in English and Portuguese.
 
 First match: Claude Opus 5.6 against Claude Sonnet 5.6.
@@ -41,7 +43,7 @@ In the bug section I tried two formats. The first time, the model had to write i
 >
 > **Sonnet:** `not_a_bug`. "10% off the $80 products is $72, plus $20 shipping gives $92 if correct, but $90 was shown, which equals 10% off the $100 total, so this would break the rule."
 
-It had to commit to an answer before doing the math. If a program reads only the verdict, the bug goes through.
+If a program reads only the verdict, the bug goes through. I first thought the cause was having to answer before doing the math. I can't claim that: Sonnet can reason out of sight before it writes, and I did not record that here.
 
 **What I take from it:** when an AI checks something for you, ask for the reason before the verdict, and keep both.
 
