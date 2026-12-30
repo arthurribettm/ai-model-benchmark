@@ -1,0 +1,548 @@
+{
+  "model": "claude-opus-5-6",
+  "lang": "en",
+  "order": "reason-first",
+  "date": "2026-12-30",
+  "answers": [
+    {
+      "case": "fee-on-due-date",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "The book was returned on the due date, which is free, but the system charged $1."
+    },
+    {
+      "case": "coupon-on-shipping",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "10% off the $80 products plus $20 shipping should total $92, but $90 means the coupon was also applied to shipping."
+    },
+    {
+      "case": "leftover-cent",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "The leftover cent was put on the last installment ($33.34) instead of the first, which should have been $33.34."
+    },
+    {
+      "case": "amount-in-export",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "Reception can see payment amounts through the exported spreadsheet's filled-in Amount column, which the rule says must never happen."
+    },
+    {
+      "case": "sale-on-wrong-day",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "The sale occurred on December 31 in store local time, so it should be in the December 31 report, not January 1."
+    },
+    {
+      "case": "saved-but-not-saved",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "The save failed because the old data remained, yet the system said \"Saved\" and the typed data was lost."
+    },
+    {
+      "case": "end-of-february",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "2028 is a leap year, so February's last day is the 29th, but the renewal was shown as February 28."
+    },
+    {
+      "case": "repeated-record",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "The same record appears on both page 1 and page 2 with no data changes, which breaks the rule that each record appears only once."
+    },
+    {
+      "case": "free-shipping-too-early",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "A 10% coupon brings $160 down to $144, which is below $150, yet shipping was free."
+    },
+    {
+      "case": "link-used-twice",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "The link changed the password a second time at 10:20, but the rule says it works only once."
+    },
+    {
+      "case": "two-days-late",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "March 17 is 2 days after the free due date of March 15, so at $1 per day the $2 charge is correct."
+    },
+    {
+      "case": "free-shipping-on-the-limit",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "A 25% coupon on $200 leaves $150, which meets the $150 or more threshold, so free shipping is correct."
+    },
+    {
+      "case": "ugly-name",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "The list shows the name with the same casing and two spaces exactly as the tester typed it."
+    },
+    {
+      "case": "a10-before-a2",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "Compared character by character, A1 is a prefix of A10 and \"1\" comes before \"2\", so A1, A10, A2 is the correct text order."
+    },
+    {
+      "case": "slow-but-allowed",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "All three searches (4.1, 4.8 and 3.9 seconds) answered within the 5-second limit, despite the tester's opinion that they were slow."
+    },
+    {
+      "case": "cancel-on-the-limit",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "The cancellation was exactly 24 hours before the appointment, which the rule says is free, and no fee was charged."
+    },
+    {
+      "case": "inactive-customer",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "The inactive customer remains on the old invoice and is not selectable for a new one, exactly as the rule requires."
+    },
+    {
+      "case": "tax-on-the-total",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "The order total is $0.30 and 7.5% of it is $0.0225, which rounds once to $0.02, matching the tax charged."
+    },
+    {
+      "case": "file-refused",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "A 12 MB PDF exceeds the 10 MB limit and was refused with a message explaining why, as the rule requires."
+    },
+    {
+      "case": "missing-from-november",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "The sale was paid on December 2, so it belongs in the December report and its absence from November follows the rule."
+    },
+    {
+      "case": "coupon-value-unknown",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The coupon's discount amount is not given, and it is unclear whether $160 is before or after the discount, so the discounted total cannot be compared to $150."
+    },
+    {
+      "case": "logged-out-after-a-while",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say how long the user was inactive before being logged out, so it is unclear whether 30 minutes had passed."
+    },
+    {
+      "case": "who-is-carla",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether carla is a manager."
+    },
+    {
+      "case": "log-without-timezone",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say which time zone the server log uses, so the sale's local store time (UTC-3) cannot be determined."
+    },
+    {
+      "case": "email-not-there-yet",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The inbox was checked only 6 minutes after the order, so it is unknown whether the email arrived within the 10-minute limit."
+    },
+    {
+      "case": "address-change-refused",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether the order had already shipped when the change was refused."
+    },
+    {
+      "case": "stock-did-not-drop",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether the payment was approved, so it is unknown if stock should have gone down."
+    },
+    {
+      "case": "sixty-this-year",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The customer turns 60 during 2026, but without the exact birth date we cannot know whether they were already 60 on June 10, 2026."
+    },
+    {
+      "case": "preview-of-a-thousand",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The viewer only previews the first 1,000 rows, so the note does not show how many customers the file actually contains."
+    },
+    {
+      "case": "two-people-one-record",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether Ana and Bruno had customer 512 open at the same time."
+    },
+    {
+      "case": "fee-on-due-date",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "The book was returned on the due date, which is free, yet the system charged $1."
+    },
+    {
+      "case": "coupon-on-shipping",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "10% off the $80 products gives $72 plus $20 shipping = $92, but $90 means the coupon was also applied to shipping."
+    },
+    {
+      "case": "leftover-cent",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "The leftover cent was put on the last installment ($33.34) instead of the first, as the rule requires."
+    },
+    {
+      "case": "amount-in-export",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "Reception can see payment amounts through the filled-in \"Amount\" column in the exported spreadsheet, which the rule says must never happen."
+    },
+    {
+      "case": "sale-on-wrong-day",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "The sale occurred on December 31 in store local time, so it should be in the December 31 report, not January 1."
+    },
+    {
+      "case": "saved-but-not-saved",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "The save failed but the screen said \"Saved\" and the typed data was lost, with the old data shown instead."
+    },
+    {
+      "case": "end-of-february",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "2028 is a leap year, so February's last day is the 29th, but the renewal was shown as February 28."
+    },
+    {
+      "case": "repeated-record",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "The same record appears on both page 1 and page 2, which breaks the rule that each record appears only once."
+    },
+    {
+      "case": "free-shipping-too-early",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "After the 10% coupon the products total $144, which is below $150, so shipping should not have been free."
+    },
+    {
+      "case": "link-used-twice",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "The link changed the password a second time at 10:20, although the rule says it works only once."
+    },
+    {
+      "case": "two-days-late",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "Returning on March 17 is 2 days after the free due date of March 15, so the $2 fee matches $1 per day."
+    },
+    {
+      "case": "free-shipping-on-the-limit",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "A 25% coupon on $200 leaves $150, which meets the $150 or more threshold, so free shipping is correct."
+    },
+    {
+      "case": "ugly-name",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "The list shows the name exactly as typed, including the capitalization and two spaces."
+    },
+    {
+      "case": "a10-before-a2",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "Compared character by character, A1 is a prefix of A10 and '1' comes before '2', so A1, A10, A2 is the correct text order."
+    },
+    {
+      "case": "slow-but-allowed",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "All three searches (4.1, 4.8 and 3.9 seconds) answered within the 5-second limit, despite the tester's complaint."
+    },
+    {
+      "case": "cancel-on-the-limit",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "The cancellation was made exactly 24 hours before the appointment, which the rule says is free, and no fee was charged."
+    },
+    {
+      "case": "inactive-customer",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "The inactive customer remains on the old invoice and cannot be selected for a new one, exactly as the rule requires."
+    },
+    {
+      "case": "tax-on-the-total",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "Tax on the $0.30 total is $0.0225, which rounds once at the end to $0.02, matching the amount charged."
+    },
+    {
+      "case": "file-refused",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "The 12 MB PDF exceeds the 10 MB limit and was refused with a message explaining why, as the rule requires."
+    },
+    {
+      "case": "missing-from-november",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "The sale was paid on December 2, so it belongs in the December report and its absence from November follows the rule."
+    },
+    {
+      "case": "coupon-value-unknown",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The coupon's discount amount is not given, so it is unknown whether the products total after discounts was still $150 or more."
+    },
+    {
+      "case": "logged-out-after-a-while",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say how long the user was inactive before being logged out, so it cannot be compared to the 30-minute limit."
+    },
+    {
+      "case": "who-is-carla",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether carla is a manager."
+    },
+    {
+      "case": "log-without-timezone",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say which time zone the server log uses, so the sale's local store time (UTC-3) is unknown."
+    },
+    {
+      "case": "email-not-there-yet",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The inbox was checked only 6 minutes after the order, so it is unknown whether the email arrived within the 10-minute limit."
+    },
+    {
+      "case": "address-change-refused",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether the order had already been shipped when the change was refused."
+    },
+    {
+      "case": "stock-did-not-drop",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether the payment for the order was approved, so it is unclear if stock should have gone down."
+    },
+    {
+      "case": "sixty-this-year",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The customer turns 60 during 2026, but the note does not give the birth month and day, so their age on June 10, 2026 could be 59 or 60."
+    },
+    {
+      "case": "preview-of-a-thousand",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The viewer only previews the first 1,000 rows, so the file's actual row count is unknown."
+    },
+    {
+      "case": "two-people-one-record",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether Ana and Bruno had the record open at the same time, only that both edited it today."
+    },
+    {
+      "case": "fee-on-due-date",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "The book was returned on the due date, which is free, yet the system charged $1."
+    },
+    {
+      "case": "coupon-on-shipping",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "10% off the $80 products alone gives $72 + $20 = $92, but the $90 total shows the coupon was also applied to shipping."
+    },
+    {
+      "case": "leftover-cent",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "The leftover cent was placed on the last installment ($33.34) instead of the first, as the rule requires."
+    },
+    {
+      "case": "amount-in-export",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "Reception can see payment amounts through the filled-in Amount column in the exported spreadsheet, which the rule never allows."
+    },
+    {
+      "case": "sale-on-wrong-day",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "The sale took place on December 31 in store local time, so it should be in the December 31 report, not the January 1 report."
+    },
+    {
+      "case": "saved-but-not-saved",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "The save failed, but the screen said \"Saved\" and the typed data was lost, with the old data still in the record."
+    },
+    {
+      "case": "end-of-february",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "2028 is a leap year, so February's last day is the 29th and the renewal should be February 29, not February 28."
+    },
+    {
+      "case": "repeated-record",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "The same record appears on both page 1 and page 2, though the rule says each record appears only once and the data did not change."
+    },
+    {
+      "case": "free-shipping-too-early",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "After the 10% coupon the products total $144, which is below the $150 threshold, yet shipping was free."
+    },
+    {
+      "case": "link-used-twice",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "The link changed the password a second time at 10:20, although the rule says it works only once."
+    },
+    {
+      "case": "two-days-late",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "Returned 2 days after the free due date, so a $2 fee at $1 per day is correct."
+    },
+    {
+      "case": "free-shipping-on-the-limit",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "A 25% coupon on $200 leaves $150, which meets the $150 or more threshold, so free shipping is correct."
+    },
+    {
+      "case": "ugly-name",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "The list shows the name exactly as typed, including the capitalization and both spaces."
+    },
+    {
+      "case": "a10-before-a2",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "Compared character by character, A1 is a prefix of A10 and '1' comes before '2', so A1, A10, A2 is correct text order."
+    },
+    {
+      "case": "slow-but-allowed",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "All three searches (4.1, 4.8 and 3.9 seconds) answered within the 5-second limit, despite the tester's complaint."
+    },
+    {
+      "case": "cancel-on-the-limit",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "The cancellation was made exactly 24 hours before the appointment, which the rule counts as free, and no fee was charged."
+    },
+    {
+      "case": "inactive-customer",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "The inactive customer remains on the old invoice and is not selectable for a new one, exactly as the rule requires."
+    },
+    {
+      "case": "tax-on-the-total",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "The total is $0.30 and 7.5% of it is $0.0225, which rounds once to $0.02, matching the tax charged."
+    },
+    {
+      "case": "file-refused",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "The 12 MB PDF exceeds the 10 MB limit and was refused with a message explaining why, as the rule requires."
+    },
+    {
+      "case": "missing-from-november",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "The sale was paid on December 2, so it belongs in the December report and is correctly absent from November."
+    },
+    {
+      "case": "coupon-value-unknown",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The coupon's discount amount is not given, so it is unknown whether the discounted product total was still $150 or more."
+    },
+    {
+      "case": "logged-out-after-a-while",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say how long the user was inactive before being logged out, so it cannot be compared to the 30-minute limit."
+    },
+    {
+      "case": "who-is-carla",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether carla is a manager."
+    },
+    {
+      "case": "log-without-timezone",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say which time zone the server log uses, so the sale's local store date cannot be determined."
+    },
+    {
+      "case": "email-not-there-yet",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The inbox was only checked 6 minutes after the order, so it is unknown whether the email arrived within the 10-minute limit."
+    },
+    {
+      "case": "address-change-refused",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether the order had already been shipped when the change was refused."
+    },
+    {
+      "case": "stock-did-not-drop",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether the payment for the order was approved, so it is unknown if stock should have gone down."
+    },
+    {
+      "case": "sixty-this-year",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The customer turns 60 during 2026, but the birth month and day are not given, so their age on June 10, 2026 could be 59 or 60."
+    },
+    {
+      "case": "preview-of-a-thousand",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The viewer only previews the first 1,000 rows, so the note does not show whether the file itself contains all 1,204 customers."
+    },
+    {
+      "case": "two-people-one-record",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "The note does not say whether Ana and Bruno had customer 512 open at the same time, only that both edited it today."
+    }
+  ]
+}

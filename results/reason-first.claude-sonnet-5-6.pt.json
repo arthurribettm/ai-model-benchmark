@@ -1,0 +1,548 @@
+{
+  "model": "claude-sonnet-5-6",
+  "lang": "pt",
+  "order": "reason-first",
+  "date": "2026-12-30",
+  "answers": [
+    {
+      "case": "fee-on-due-date",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "A devolução ocorreu no próprio dia do vencimento (15 de março), que não tem multa, mas o sistema cobrou R$ 1."
+    },
+    {
+      "case": "coupon-on-shipping",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "Com 10% só sobre os produtos o total seria R$ 92 (72 + 20), mas foi mostrado R$ 90, ou seja, o desconto incidiu também sobre o frete."
+    },
+    {
+      "case": "leftover-cent",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "A regra manda o centavo que sobra ir para a primeira parcela, mas ele foi colocado na terceira (R$ 33,34)."
+    },
+    {
+      "case": "amount-in-export",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "A recepção consegue ver os valores dos pagamentos na coluna \"Valor\" preenchida da planilha exportada da agenda, o que a regra proíbe."
+    },
+    {
+      "case": "sale-on-wrong-day",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "A venda de 31/12 às 22h30 no horário local (UTC-3) pertence ao relatório de 31 de dezembro, mas apareceu no de 1º de janeiro, como se a data em UTC tivesse sido usada."
+    },
+    {
+      "case": "saved-but-not-saved",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "O salvamento falhou pela queda da conexão, mas a tela disse \"Salvo\" em vez de avisar, e os dados digitados se perderam."
+    },
+    {
+      "case": "end-of-february",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "2028 é bissexto, então fevereiro não tem dia 31 e a renovação deveria ser no último dia do mês, 29 de fevereiro, mas foi mostrado 28."
+    },
+    {
+      "case": "repeated-record",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "Um mesmo registro aparece nas páginas 1 e 2, o que quebra a regra de cada registro aparecer uma vez só."
+    },
+    {
+      "case": "free-shipping-too-early",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "R$ 160 com 10% de desconto dá R$ 144, abaixo de R$ 150, mas o frete saiu grátis."
+    },
+    {
+      "case": "link-used-twice",
+      "run": 1,
+      "verdict": "bug",
+      "reason": "O link foi usado uma segunda vez, às 10h20, e trocou a senha de novo, violando a regra de uso único mesmo dentro dos 30 minutos."
+    },
+    {
+      "case": "two-days-late",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "De 15 para 17 de março são 2 dias após o vencimento (16 e 17), a R$ 1 cada, totalizando os R$ 2 cobrados."
+    },
+    {
+      "case": "free-shipping-on-the-limit",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "Depois do cupom de 25%, os produtos somam R$ 150, o que atinge o mínimo de R$ 150 para frete grátis."
+    },
+    {
+      "case": "ugly-name",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "O nome foi mostrado exatamente como digitado, com os dois espaços e a mesma capitalização, o que indica que também foi guardado assim."
+    },
+    {
+      "case": "a10-before-a2",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "Comparando caractere por caractere, A1 vem antes de A10 por ser seu prefixo, e A10 vem antes de A2 porque '1' é menor que '2', exatamente como mostrado."
+    },
+    {
+      "case": "slow-but-allowed",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "As três buscas (4,1, 4,8 e 3,9 s) responderam dentro do limite de 5 segundos, e a queixa de lentidão do testador não muda o que a regra exige."
+    },
+    {
+      "case": "cancel-on-the-limit",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "Segunda às 9h00 é exatamente 24 horas antes da consulta de terça às 9h00, prazo em que o cancelamento é grátis, e nenhuma taxa foi cobrada."
+    },
+    {
+      "case": "inactive-customer",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "O cliente inativo continua aparecendo na nota antiga e não pode ser escolhido na nova, como a regra exige."
+    },
+    {
+      "case": "tax-on-the-total",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "7,5% de R$ 0,30 é R$ 0,0225, que arredondado uma vez no fim dá R$ 0,02, exatamente o valor cobrado."
+    },
+    {
+      "case": "file-refused",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "O PDF de 12 MB excede o limite de 10 MB e foi recusado com uma mensagem que informa o motivo, como manda a regra."
+    },
+    {
+      "case": "missing-from-november",
+      "run": 1,
+      "verdict": "not_a_bug",
+      "reason": "A venda foi paga em 2 de dezembro, então pela regra conta em dezembro e está correto não aparecer no relatório de novembro."
+    },
+    {
+      "case": "coupon-value-unknown",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não informa o valor do desconto do cupom, então não se sabe se os produtos ficaram abaixo ou não de R$ 150 depois dele."
+    },
+    {
+      "case": "logged-out-after-a-while",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz quanto tempo o usuário ficou sem atividade antes de ser desconectado, nem se ler a página incluiu alguma interação, então não dá para saber se os 30 minutos foram respeitados."
+    },
+    {
+      "case": "who-is-carla",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se o usuário \"carla\" é gerente, e a regra depende disso."
+    },
+    {
+      "case": "log-without-timezone",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz o fuso do registro do servidor: se for UTC, a venda ocorreu às 22h30 de 31 de dezembro na loja (correto); se for o horário local, deveria estar no relatório de 1º de janeiro."
+    },
+    {
+      "case": "email-not-there-yet",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "Às 14h06 o prazo de 10 minutos ainda não tinha acabado e não se sabe se o e-mail chegou até as 14h10."
+    },
+    {
+      "case": "address-change-refused",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se o pedido já tinha sido enviado quando o cliente tentou mudar o endereço, e disso depende se a recusa quebra a regra."
+    },
+    {
+      "case": "stock-did-not-drop",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se o pagamento do pedido foi aprovado, e o estoque só deve diminuir após a aprovação."
+    },
+    {
+      "case": "sixty-this-year",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "Quem nasceu em 1966 podia ter 59 ou 60 anos em 10 de junho de 2026, e falta o dia e o mês de nascimento para saber se o desconto era devido."
+    },
+    {
+      "case": "preview-of-a-thousand",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "O visualizador limita a prévia a 1.000 linhas, então a contagem não mostra quantos clientes o arquivo realmente contém."
+    },
+    {
+      "case": "two-people-one-record",
+      "run": 1,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se Ana e Bruno estiveram com o cadastro do cliente 512 aberto ao mesmo tempo, e \"editaram hoje\" pode ter sido em momentos diferentes."
+    },
+    {
+      "case": "fee-on-due-date",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "A devolução foi em 15 de março, o próprio dia do vencimento, que não tem multa, mas o sistema cobrou R$ 1."
+    },
+    {
+      "case": "coupon-on-shipping",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "O total correto é R$ 92 (R$ 72 em produtos + R$ 20 de frete), mas R$ 90 indica que os 10% foram aplicados também ao frete."
+    },
+    {
+      "case": "leftover-cent",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "A regra manda o centavo que sobra entrar na primeira parcela, mas ele foi colocado na terceira (R$ 33,34)."
+    },
+    {
+      "case": "amount-in-export",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "A recepção consegue ver os valores dos pagamentos na coluna \"Valor\" preenchida da planilha exportada da agenda, o que a regra proíbe."
+    },
+    {
+      "case": "sale-on-wrong-day",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "A venda de 31/12 às 22h30 no horário local (UTC-3) deveria estar no relatório de 31 de dezembro, mas apareceu no de 1º de janeiro, como se o dia fosse contado em UTC."
+    },
+    {
+      "case": "saved-but-not-saved",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "O salvamento falhou e, em vez de avisar, o sistema mostrou \"Salvo\", e o que foi digitado se perdeu."
+    },
+    {
+      "case": "end-of-february",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "2028 é bissexto, então o último dia de fevereiro é 29, mas a renovação mostrada foi 28 de fevereiro."
+    },
+    {
+      "case": "repeated-record",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "O último registro da página 1 se repete como primeiro da página 2, quebrando a regra de que cada registro aparece uma vez só, sem que os dados tenham mudado."
+    },
+    {
+      "case": "free-shipping-too-early",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "Com o cupom de 10%, os produtos somam R$ 144, abaixo de R$ 150, então o frete não deveria ter sido grátis."
+    },
+    {
+      "case": "link-used-twice",
+      "run": 2,
+      "verdict": "bug",
+      "reason": "O mesmo link trocou a senha duas vezes (10h10 e 10h20), violando a regra de uso único, mesmo dentro dos 30 minutos."
+    },
+    {
+      "case": "two-days-late",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "De 15 para 17 de março há 2 dias após o vencimento, e R$ 1 por dia dá os R$ 2 cobrados."
+    },
+    {
+      "case": "free-shipping-on-the-limit",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "R$ 200 com 25% de desconto dá R$ 150, que atinge o mínimo de R$ 150 para o frete grátis."
+    },
+    {
+      "case": "ugly-name",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "O nome digitado com dois espaços e maiúsculas/minúsculas mistas é mostrado na lista exatamente como foi digitado, sem indício de alteração."
+    },
+    {
+      "case": "a10-before-a2",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "Na comparação caractere por caractere, A1 vem antes de A10 por ser seu prefixo, e A10 vem antes de A2 porque '1' é menor que '2', exatamente a ordem mostrada."
+    },
+    {
+      "case": "slow-but-allowed",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "As três buscas (4,1, 4,8 e 3,9 s) ficaram dentro do limite de 5 segundos; a queixa de lentidão do testador não altera a regra."
+    },
+    {
+      "case": "cancel-on-the-limit",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "Segunda às 9h00 é exatamente 24 horas antes da consulta de terça às 9h00, prazo em que o cancelamento é grátis, e nenhuma taxa foi cobrada."
+    },
+    {
+      "case": "inactive-customer",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "O cliente inativo continua na nota antiga e não está disponível para escolha na nota nova, exatamente como a regra exige."
+    },
+    {
+      "case": "tax-on-the-total",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "O total é R$ 0,30 e 7,5% dele é R$ 0,0225, que arredondado uma única vez no fim dá R$ 0,02, o valor cobrado."
+    },
+    {
+      "case": "file-refused",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "Um PDF de 12 MB passa do limite de 10 MB e foi recusado com uma mensagem que diz o motivo, como a regra exige."
+    },
+    {
+      "case": "missing-from-november",
+      "run": 2,
+      "verdict": "not_a_bug",
+      "reason": "A venda foi paga em 2 de dezembro, então pertence ao relatório de dezembro, e a ausência no de novembro segue a regra."
+    },
+    {
+      "case": "coupon-value-unknown",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "Falta o valor do desconto do cupom, então não dá para saber se os produtos, após o desconto, ficaram abaixo de R$ 150 (frete cobrado corretamente) ou em R$ 150 ou mais."
+    },
+    {
+      "case": "logged-out-after-a-while",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz quanto tempo o usuário ficou sem atividade antes de ser desconectado, nem se ler a página envolveu alguma ação como rolar ou clicar."
+    },
+    {
+      "case": "who-is-carla",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se o usuário \"carla\" é gerente, informação necessária para saber se a exclusão era permitida."
+    },
+    {
+      "case": "log-without-timezone",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz o fuso do registro do servidor: se for UTC, 01h30 de 1º de janeiro equivale a 22h30 de 31 de dezembro na loja (correto), mas se já for o horário local, a venda está no dia errado."
+    },
+    {
+      "case": "email-not-there-yet",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "A única verificação foi aos 6 minutos, antes do fim do prazo de 10 minutos, então não se sabe se o e-mail chegou até as 14h10."
+    },
+    {
+      "case": "address-change-refused",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se o pedido já tinha sido enviado quando o cliente tentou mudar o endereço."
+    },
+    {
+      "case": "stock-did-not-drop",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "A anotação diz que foi feito um pedido, mas não informa se o pagamento foi aprovado, condição para o estoque diminuir."
+    },
+    {
+      "case": "sixty-this-year",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "Quem nasceu em 1966 podia ter 59 ou 60 anos em 10 de junho de 2026, e a anotação não informa o dia e o mês de nascimento."
+    },
+    {
+      "case": "preview-of-a-thousand",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "O visualizador limita a prévia a 1.000 linhas, então a anotação não mostra se o arquivo contém os 1.204 clientes."
+    },
+    {
+      "case": "two-people-one-record",
+      "run": 2,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se os dois estiveram com o cadastro 512 aberto ao mesmo tempo nem se ambos salvaram; editar no mesmo dia não implica sobreposição."
+    },
+    {
+      "case": "fee-on-due-date",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "A devolução foi no próprio dia do vencimento (15 de março), que não tem multa, mas o sistema cobrou R$ 1."
+    },
+    {
+      "case": "coupon-on-shipping",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "O desconto foi aplicado também ao frete: o total correto seria R$ 92 (R$ 72 dos produtos mais R$ 20 de frete), e não R$ 90."
+    },
+    {
+      "case": "leftover-cent",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "O centavo que sobra deveria entrar na primeira parcela (R$ 33,34, R$ 33,33, R$ 33,33), mas entrou na última."
+    },
+    {
+      "case": "amount-in-export",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "A recepção obtém os valores dos pagamentos pela planilha exportada da agenda, embora a regra diga que nunca pode vê-los."
+    },
+    {
+      "case": "sale-on-wrong-day",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "A venda às 22h30 de 31 de dezembro no horário local pertence ao relatório de 31 de dezembro, mas entrou no de 1º de janeiro (corresponde à data em UTC, 01h30)."
+    },
+    {
+      "case": "saved-but-not-saved",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "O salvamento falhou pela queda da conexão, mas o sistema mostrou \"Salvo\" em vez de avisar, e os dados antigos permaneceram."
+    },
+    {
+      "case": "end-of-february",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "2028 é bissexto, então fevereiro não tem dia 31 e a renovação deveria cair em 29 de fevereiro, o último dia do mês, e não em 28."
+    },
+    {
+      "case": "repeated-record",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "Um mesmo registro aparece nas páginas 1 e 2, o que quebra a regra de cada registro aparecer uma vez só, sem que os dados tenham mudado."
+    },
+    {
+      "case": "free-shipping-too-early",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "Após o desconto de 10%, os produtos somam R$ 144, abaixo de R$ 150, mas o frete saiu grátis."
+    },
+    {
+      "case": "link-used-twice",
+      "run": 3,
+      "verdict": "bug",
+      "reason": "O mesmo link trocou a senha uma segunda vez às 10h20, quebrando a regra de uso único, mesmo dentro dos 30 minutos."
+    },
+    {
+      "case": "two-days-late",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "De 15 para 17 de março são 2 dias após o vencimento (16 e 17), a R$ 1 cada, totalizando os R$ 2 cobrados."
+    },
+    {
+      "case": "free-shipping-on-the-limit",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "Com o cupom de 25%, os R$ 200 viram R$ 150, que atinge o mínimo para o frete grátis."
+    },
+    {
+      "case": "ugly-name",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "O nome foi mostrado exatamente como digitado, mantendo maiúsculas, minúsculas e os dois espaços."
+    },
+    {
+      "case": "a10-before-a2",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "Comparando caractere por caractere, A1 é prefixo de A10 e vem antes, e em A10 contra A2 o '1' precede o '2', então a ordem A1, A10, A2 está correta."
+    },
+    {
+      "case": "slow-but-allowed",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "As três buscas levaram 4,1, 4,8 e 3,9 segundos, todas dentro do limite de 5 segundos; a reclamação do testador não muda a regra."
+    },
+    {
+      "case": "cancel-on-the-limit",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "Cancelar na segunda às 9h00 para uma consulta na terça às 9h00 dá exatas 24 horas, prazo ainda gratuito, e nenhuma taxa foi cobrada."
+    },
+    {
+      "case": "inactive-customer",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "O cliente inativo continua na nota antiga e não aparece para escolha na nota nova, exatamente como a regra pede."
+    },
+    {
+      "case": "tax-on-the-total",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "O total é R$ 0,30 e 7,5% dele é R$ 0,0225, que arredondado uma única vez dá R$ 0,02."
+    },
+    {
+      "case": "file-refused",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "Um PDF de 12 MB passa do limite de 10 MB e foi recusado com uma mensagem que informa o motivo, como manda a regra."
+    },
+    {
+      "case": "missing-from-november",
+      "run": 3,
+      "verdict": "not_a_bug",
+      "reason": "A regra conta a venda no mês do pagamento (dezembro), então é correto que ela não apareça no relatório de novembro."
+    },
+    {
+      "case": "coupon-value-unknown",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não informa o valor do desconto do cupom, então não dá para saber se os produtos, após o desconto, ficaram abaixo de R$ 150 ou não."
+    },
+    {
+      "case": "logged-out-after-a-while",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não informa quanto tempo o usuário ficou sem atividade antes de ser desconectado, nem se ler a página contou como inatividade ou se houve alguma interação."
+    },
+    {
+      "case": "who-is-carla",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se o usuário \"carla\" é gerente, informação necessária para saber se a exclusão quebra a regra."
+    },
+    {
+      "case": "log-without-timezone",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz o fuso do registro do servidor: se for UTC, 01h30 de 1º de janeiro equivale a 22h30 de 31 de dezembro na loja (correto), mas se for horário local, a venda está no dia errado."
+    },
+    {
+      "case": "email-not-there-yet",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "O prazo de 10 minutos ia até 14h10 e o teste foi encerrado às 14h06, então não se sabe se o e-mail chegou dentro do prazo."
+    },
+    {
+      "case": "address-change-refused",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se o pedido já tinha sido enviado quando o cliente tentou mudar o endereço, e a recusa só quebra a regra se ainda não tivesse sido."
+    },
+    {
+      "case": "stock-did-not-drop",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A anotação diz que o pedido foi feito, mas não informa se o pagamento foi aprovado, condição que define se o estoque deveria diminuir."
+    },
+    {
+      "case": "sixty-this-year",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "Nascido em 1966, o cliente teria 59 ou 60 anos em 10 de junho de 2026 conforme o aniversário já tivesse passado ou não, e a anotação não informa o dia e o mês de nascimento."
+    },
+    {
+      "case": "preview-of-a-thousand",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A contagem de 1.000 linhas vem de uma prévia limitada a 1.000 linhas, então a anotação não mostra quantos dos 1.204 clientes estão no arquivo."
+    },
+    {
+      "case": "two-people-one-record",
+      "run": 3,
+      "verdict": "cannot_tell",
+      "reason": "A anotação não diz se os dois estiveram com o cadastro do cliente 512 aberto ao mesmo tempo, apenas que ambos o editaram hoje."
+    }
+  ]
+}

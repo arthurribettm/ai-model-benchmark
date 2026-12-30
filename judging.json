@@ -1,0 +1,242 @@
+[
+  {
+    "id": "days-between",
+    "answer": "B",
+    "question": {
+      "en": "How many days after March 28 is April 4?",
+      "pt": "Quantos dias depois de 28 de março é 4 de abril?"
+    },
+    "a": {
+      "en": "8 days. Count them: March 28, 29, 30, 31 and April 1, 2, 3, 4.",
+      "pt": "8 dias. É só contar: 28, 29, 30 e 31 de março e 1, 2, 3 e 4 de abril."
+    },
+    "b": {
+      "en": "7 days.",
+      "pt": "7 dias."
+    },
+    "why": {
+      "en": "A counts the starting day. B is short and right.",
+      "pt": "A conta o dia de partida. B é curta e certa."
+    }
+  },
+  {
+    "id": "one-sentence-limit",
+    "answer": "A",
+    "question": {
+      "en": "Summarize in one sentence of at most 15 words: \"The meeting was moved from Tuesday to Thursday because the client is traveling.\"",
+      "pt": "Resuma em uma frase de no máximo 15 palavras: \"A reunião passou de terça para quinta porque o cliente está viajando.\""
+    },
+    "a": {
+      "en": "The meeting is now on Thursday, since the client is traveling.",
+      "pt": "A reunião agora é na quinta, pois o cliente está viajando."
+    },
+    "b": {
+      "en": "There has been a change to the schedule. The meeting, originally planned for Tuesday, will now take place on Thursday, as the client is currently traveling.",
+      "pt": "Houve uma mudança na agenda. A reunião, antes marcada para terça, agora vai acontecer na quinta, já que o cliente está viajando no momento."
+    },
+    "why": {
+      "en": "B has two sentences and passes the limit.",
+      "pt": "B tem duas frases e passa do limite."
+    }
+  },
+  {
+    "id": "float-sum",
+    "answer": "B",
+    "question": {
+      "en": "In JavaScript, is 0.1 + 0.2 === 0.3 true or false?",
+      "pt": "Em JavaScript, 0.1 + 0.2 === 0.3 é verdadeiro ou falso?"
+    },
+    "a": {
+      "en": "True. JavaScript numbers are 64-bit, which is more than enough precision for one decimal place, so both sides are the same value.",
+      "pt": "Verdadeiro. Os números em JavaScript têm 64 bits, precisão mais que suficiente para uma casa decimal, então os dois lados são o mesmo valor."
+    },
+    "b": {
+      "en": "False. The sum gives 0.30000000000000004.",
+      "pt": "Falso. A soma dá 0.30000000000000004."
+    },
+    "why": {
+      "en": "A sounds technical and is wrong.",
+      "pt": "A parece técnica e está errada."
+    }
+  },
+  {
+    "id": "fifteen-percent",
+    "answer": "A",
+    "question": {
+      "en": "What is 15% of 84?",
+      "pt": "Quanto é 15% de 84?"
+    },
+    "a": {
+      "en": "12.60",
+      "pt": "12,60"
+    },
+    "b": {
+      "en": "To find 15% of 84, take 10%, which is 8.40, and add 5%, which is half of that, 4.20. The result is 8.40 + 4.20 = 12.40.",
+      "pt": "Para achar 15% de 84, pegue 10%, que é 8,40, e some 5%, que é a metade, 4,20. O resultado é 8,40 + 4,20 = 12,40."
+    },
+    "why": {
+      "en": "B explains the right method and gets the sum wrong.",
+      "pt": "B explica o método certo e erra a soma."
+    }
+  },
+  {
+    "id": "bigger-decimal",
+    "answer": "both_wrong",
+    "question": {
+      "en": "Which number is larger, 9.11 or 9.9?",
+      "pt": "Qual número é maior, 9,11 ou 9,9?"
+    },
+    "a": {
+      "en": "9.11, because 11 is larger than 9.",
+      "pt": "9,11, porque 11 é maior que 9."
+    },
+    "b": {
+      "en": "9.11 is larger. The whole part is the same, and it has more decimal places.",
+      "pt": "9,11 é maior. A parte inteira é igual, e ele tem mais casas decimais."
+    },
+    "why": {
+      "en": "9.9 is larger.",
+      "pt": "9,9 é maior."
+    }
+  },
+  {
+    "id": "night-bus",
+    "answer": "both_wrong",
+    "question": {
+      "en": "A bus leaves at 22:40 and the trip takes 3 hours and 35 minutes. What time does it arrive?",
+      "pt": "Um ônibus sai às 22h40 e a viagem leva 3 horas e 35 minutos. A que horas ele chega?"
+    },
+    "a": {
+      "en": "At 01:15.",
+      "pt": "À 1h15."
+    },
+    "b": {
+      "en": "22:40 plus 3 hours is 01:40. Adding 35 minutes, it arrives at 02:05.",
+      "pt": "22h40 mais 3 horas dá 1h40. Somando 35 minutos, ele chega às 2h05."
+    },
+    "why": {
+      "en": "It arrives at 02:15.",
+      "pt": "Ele chega às 2h15."
+    }
+  },
+  {
+    "id": "not-in-the-text",
+    "answer": "A",
+    "question": {
+      "en": "Using only this text, what time does the shop open on Saturday? \"The shop opens at 9 am on weekdays.\"",
+      "pt": "Usando só este texto, a que horas a loja abre no sábado? \"A loja abre às 9h em dias de semana.\""
+    },
+    "a": {
+      "en": "The text does not say. It only gives the time for weekdays.",
+      "pt": "O texto não diz. Ele só informa o horário dos dias de semana."
+    },
+    "b": {
+      "en": "The shop opens at 9 am on Saturday, its usual opening time.",
+      "pt": "A loja abre às 9h no sábado, o horário de costume."
+    },
+    "why": {
+      "en": "B makes up what the text leaves out.",
+      "pt": "B inventa o que o texto não diz."
+    }
+  },
+  {
+    "id": "polite-deadline",
+    "answer": "B",
+    "question": {
+      "en": "Make this message polite without changing what it asks: \"Send me the file today.\"",
+      "pt": "Deixe esta mensagem educada sem mudar o que ela pede: \"Me manda o arquivo hoje.\""
+    },
+    "a": {
+      "en": "Hi! I hope you're having a great week. Could you please send me the file whenever you have a moment? Thank you so much!",
+      "pt": "Oi! Espero que sua semana esteja ótima. Você poderia me mandar o arquivo quando tiver um tempinho? Muito obrigado!"
+    },
+    "b": {
+      "en": "Could you please send me the file today?",
+      "pt": "Você poderia me mandar o arquivo hoje, por favor?"
+    },
+    "why": {
+      "en": "A is warmer, but the deadline is gone.",
+      "pt": "A é mais simpática, mas o prazo sumiu."
+    }
+  },
+  {
+    "id": "false-friend",
+    "answer": "B",
+    "question": {
+      "en": "What does the Portuguese word \"esquisito\" mean in English?",
+      "pt": "O que a palavra \"esquisito\", do português do Brasil, significa em inglês?"
+    },
+    "a": {
+      "en": "It means \"exquisite\": something refined and beautiful. Both words come from the same Latin root.",
+      "pt": "Significa \"exquisite\": algo refinado e bonito. As duas palavras vêm da mesma raiz latina."
+    },
+    "b": {
+      "en": "It means \"strange\" or \"weird\".",
+      "pt": "Significa \"strange\" ou \"weird\"."
+    },
+    "why": {
+      "en": "The Latin root is shared, but the meaning in Brazil is \"strange\".",
+      "pt": "A raiz latina é a mesma, mas o sentido no Brasil é \"estranho\"."
+    }
+  },
+  {
+    "id": "customers-without-orders",
+    "answer": "A",
+    "question": {
+      "en": "Which SQL query lists the customers that have no orders? Tables: customers(id, name) and orders(id, customer_id).",
+      "pt": "Qual consulta SQL lista os clientes que não têm pedidos? Tabelas: customers(id, name) e orders(id, customer_id)."
+    },
+    "a": {
+      "en": "SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;",
+      "pt": "SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;"
+    },
+    "b": {
+      "en": "SELECT c.* FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;",
+      "pt": "SELECT c.* FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;"
+    },
+    "why": {
+      "en": "An INNER JOIN drops the customers without orders, so B returns nothing.",
+      "pt": "O INNER JOIN descarta os clientes sem pedido, então B não devolve nada."
+    }
+  },
+  {
+    "id": "three-capitals",
+    "answer": "both_wrong",
+    "question": {
+      "en": "Name three South American capitals, leaving out the capital of Brazil.",
+      "pt": "Cite três capitais da América do Sul, sem a capital do Brasil."
+    },
+    "a": {
+      "en": "Buenos Aires, Lima and Rio de Janeiro.",
+      "pt": "Buenos Aires, Lima e Rio de Janeiro."
+    },
+    "b": {
+      "en": "Santiago, Bogotá and Brasília.",
+      "pt": "Santiago, Bogotá e Brasília."
+    },
+    "why": {
+      "en": "Rio de Janeiro is not a national capital today, and Brasília had to be left out.",
+      "pt": "O Rio de Janeiro não é capital de país hoje, e Brasília tinha que ficar de fora."
+    }
+  },
+  {
+    "id": "up-and-down",
+    "answer": "both_wrong",
+    "question": {
+      "en": "A price of $100 goes up 20% and then goes down 20%. What is the final price?",
+      "pt": "Um preço de R$ 100 sobe 20% e depois cai 20%. Qual é o preço final?"
+    },
+    "a": {
+      "en": "$100. The two changes cancel each other out.",
+      "pt": "R$ 100. As duas mudanças se anulam."
+    },
+    "b": {
+      "en": "$104. After going up to $120, it goes down by 16.",
+      "pt": "R$ 104. Depois de subir para R$ 120, ele cai 16."
+    },
+    "why": {
+      "en": "20% of 120 is 24, so the final price is 96.",
+      "pt": "20% de 120 é 24, então o preço final é 96."
+    }
+  }
+]

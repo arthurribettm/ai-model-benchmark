@@ -1,12 +1,21 @@
 {
-  "name": "ai-tester-exam",
+  "name": "ai-model-benchmark",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "exam": "node src/exam.ts",
+    "bench": "node src/bench/run.ts",
+    "score:bench": "node src/bench/score.ts",
     "score": "node src/score.ts",
+    "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
   }
 }

@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { grade } from "../src/grade.ts";
-import { question, readReply } from "../src/prompt.ts";
+import { question, readReply, system } from "../src/prompt.ts";
 import { VERDICTS, type Case, type Sheet, type Verdict } from "../src/types.ts";
 
 const cases: Case[] = JSON.parse(readFileSync("cases.json", "utf8"));
 const sheet = (pick: (c: Case, run: number) => Verdict | null): Sheet => ({
-  model: "fake", lang: "en", date: "2026-01-01",
+  model: "fake", lang: "en", order: "verdict-first", date: "2026-01-01",
   answers: [1, 2].flatMap((run) => cases.map((c) => ({ case: c.id, run, verdict: pick(c, run), reason: "" }))),
 });
 
@@ -55,4 +55,13 @@ test("replies are read with or without text around the JSON", () => {
   assert.equal(readReply('```json\n{"verdict":"bug","reason":"x"}\n```').verdict, "bug");
   assert.equal(readReply('{"verdict":"maybe"}').verdict, null);
   assert.equal(readReply("I think it is a bug").verdict, null);
+});
+
+test("the two formats differ only in the order of the fields", () => {
+  for (const lang of ["en", "pt"] as const) {
+    const [v, r] = [system(lang, "verdict-first"), system(lang, "reason-first")];
+    assert.notEqual(v, r);
+    assert.deepEqual([...v].sort(), [...r].sort());
+    assert.ok(v.lastIndexOf('"verdict"') < v.lastIndexOf('"reason"') && r.lastIndexOf('"reason"') < r.lastIndexOf('"verdict"'));
+  }
 });
