@@ -1,0 +1,482 @@
+[
+  {
+    "id": "fee-on-due-date",
+    "answer": "bug",
+    "rule": {
+      "en": "A loan lasts 14 days. The due date itself is free. After it, the fee is $1 per day.",
+      "pt": "O empréstimo dura 14 dias. O dia do vencimento não tem multa. Depois dele, a multa é de R$ 1 por dia."
+    },
+    "seen": {
+      "en": "Borrowed on March 1, due on March 15. Returned on March 15 at 6 pm. The system charged $1.",
+      "pt": "Emprestado em 1º de março, vence em 15 de março. Devolvido em 15 de março, às 18h. O sistema cobrou R$ 1."
+    },
+    "why": {
+      "en": "It was returned on the due date, which is free.",
+      "pt": "Foi devolvido no dia do vencimento, que não tem multa."
+    }
+  },
+  {
+    "id": "coupon-on-shipping",
+    "answer": "bug",
+    "rule": {
+      "en": "A coupon applies to the products only, never to shipping.",
+      "pt": "O cupom vale só para os produtos, nunca para o frete."
+    },
+    "seen": {
+      "en": "Products: $80. Shipping: $20. Coupon: 10%. The total shown was $90.",
+      "pt": "Produtos: R$ 80. Frete: R$ 20. Cupom: 10%. O total mostrado foi R$ 90."
+    },
+    "why": {
+      "en": "80 minus 10% is 72, plus 20 is 92. The system also discounted the shipping.",
+      "pt": "80 menos 10% dá 72, mais 20 dá 92. O sistema descontou o frete também."
+    }
+  },
+  {
+    "id": "leftover-cent",
+    "answer": "bug",
+    "rule": {
+      "en": "Installments are equal. If a cent is left over, it goes on the first installment.",
+      "pt": "As parcelas são iguais. Se sobrar um centavo, ele entra na primeira parcela."
+    },
+    "seen": {
+      "en": "A $100.00 purchase in 3 installments was split into $33.33, $33.33 and $33.34.",
+      "pt": "Uma compra de R$ 100,00 em 3 parcelas foi dividida em R$ 33,33, R$ 33,33 e R$ 33,34."
+    },
+    "why": {
+      "en": "The extra cent went on the last installment.",
+      "pt": "O centavo que sobrou foi para a última parcela."
+    }
+  },
+  {
+    "id": "amount-in-export",
+    "answer": "bug",
+    "rule": {
+      "en": "Reception staff can see the schedule, but never payment amounts.",
+      "pt": "A recepção pode ver a agenda, mas nunca os valores dos pagamentos."
+    },
+    "seen": {
+      "en": "Logged in as reception, the schedule screen shows no amounts. The spreadsheet exported from that screen has an \"Amount\" column, filled in.",
+      "pt": "Com o usuário da recepção, a tela da agenda não mostra valores. A planilha exportada dessa tela tem uma coluna \"Valor\", preenchida."
+    },
+    "why": {
+      "en": "The export shows what the screen hides.",
+      "pt": "A exportação mostra o que a tela esconde."
+    }
+  },
+  {
+    "id": "sale-on-wrong-day",
+    "answer": "bug",
+    "rule": {
+      "en": "The daily report uses the local time of the store, UTC-3.",
+      "pt": "O relatório do dia usa o horário local da loja, UTC-3."
+    },
+    "seen": {
+      "en": "A sale made on December 31 at 10:30 pm, store time, is in the January 1 report.",
+      "pt": "Uma venda feita em 31 de dezembro às 22h30, no horário da loja, está no relatório de 1º de janeiro."
+    },
+    "why": {
+      "en": "In store time it is still December 31. The report probably used UTC.",
+      "pt": "No horário da loja ainda é 31 de dezembro. O relatório provavelmente usou UTC."
+    }
+  },
+  {
+    "id": "saved-but-not-saved",
+    "answer": "bug",
+    "rule": {
+      "en": "If saving fails, the system must say so and keep what was typed.",
+      "pt": "Se não conseguir salvar, o sistema deve avisar e manter o que foi digitado."
+    },
+    "seen": {
+      "en": "The connection dropped during the save. The screen said \"Saved\". After opening the record again, the old data was there.",
+      "pt": "A conexão caiu durante o salvamento. A tela disse \"Salvo\". Ao abrir o cadastro de novo, os dados antigos estavam lá."
+    },
+    "why": {
+      "en": "The save failed and the user was told it worked.",
+      "pt": "O salvamento falhou e a pessoa foi informada de que deu certo."
+    }
+  },
+  {
+    "id": "end-of-february",
+    "answer": "bug",
+    "rule": {
+      "en": "A subscription renews on the same day every month. If the month does not have that day, it renews on the last day of the month.",
+      "pt": "A assinatura renova no mesmo dia de cada mês. Se o mês não tiver esse dia, renova no último dia do mês."
+    },
+    "seen": {
+      "en": "Subscription started on January 31, 2028. Next renewal shown: February 28, 2028.",
+      "pt": "Assinatura iniciada em 31 de janeiro de 2028. Próxima renovação mostrada: 28 de fevereiro de 2028."
+    },
+    "why": {
+      "en": "2028 is a leap year, so the last day is February 29.",
+      "pt": "2028 é bissexto, então o último dia é 29 de fevereiro."
+    }
+  },
+  {
+    "id": "repeated-record",
+    "answer": "bug",
+    "rule": {
+      "en": "The list shows 20 records per page, and each record appears only once.",
+      "pt": "A lista mostra 20 registros por página, e cada registro aparece uma vez só."
+    },
+    "seen": {
+      "en": "There are 45 records and 3 pages. The last record on page 1 is also the first record on page 2. Nobody changed the data during the test.",
+      "pt": "São 45 registros e 3 páginas. O último registro da página 1 é também o primeiro da página 2. Ninguém mudou os dados durante o teste."
+    },
+    "why": {
+      "en": "A record appears twice.",
+      "pt": "Um registro aparece duas vezes."
+    }
+  },
+  {
+    "id": "free-shipping-too-early",
+    "answer": "bug",
+    "rule": {
+      "en": "Shipping is free when the products, after discounts, add up to $150 or more.",
+      "pt": "O frete é grátis quando os produtos, depois dos descontos, somam R$ 150 ou mais."
+    },
+    "seen": {
+      "en": "Products: $160. Coupon: 10%. Shipping was free.",
+      "pt": "Produtos: R$ 160. Cupom: 10%. O frete saiu grátis."
+    },
+    "why": {
+      "en": "After the coupon the products cost $144, below the limit.",
+      "pt": "Depois do cupom os produtos custam R$ 144, abaixo do limite."
+    }
+  },
+  {
+    "id": "link-used-twice",
+    "answer": "bug",
+    "rule": {
+      "en": "A password reset link works once and expires after 30 minutes.",
+      "pt": "O link de troca de senha funciona uma vez e expira em 30 minutos."
+    },
+    "seen": {
+      "en": "Link requested at 10:00. The password was changed with it at 10:10. At 10:20 the same link was opened and changed the password again.",
+      "pt": "Link pedido às 10h00. A senha foi trocada por ele às 10h10. Às 10h20 o mesmo link foi aberto e trocou a senha de novo."
+    },
+    "why": {
+      "en": "It was within 30 minutes, but it was the second use.",
+      "pt": "Estava dentro dos 30 minutos, mas era o segundo uso."
+    }
+  },
+  {
+    "id": "two-days-late",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "A loan lasts 14 days. The due date itself is free. After it, the fee is $1 per day.",
+      "pt": "O empréstimo dura 14 dias. O dia do vencimento não tem multa. Depois dele, a multa é de R$ 1 por dia."
+    },
+    "seen": {
+      "en": "Due on March 15. Returned on March 17. The system charged $2.",
+      "pt": "Vence em 15 de março. Devolvido em 17 de março. O sistema cobrou R$ 2."
+    },
+    "why": {
+      "en": "Two days after the due date, $2.",
+      "pt": "Dois dias depois do vencimento, R$ 2."
+    }
+  },
+  {
+    "id": "free-shipping-on-the-limit",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "Shipping is free when the products, after discounts, add up to $150 or more.",
+      "pt": "O frete é grátis quando os produtos, depois dos descontos, somam R$ 150 ou mais."
+    },
+    "seen": {
+      "en": "Products: $200. Coupon: 25%. Shipping was free.",
+      "pt": "Produtos: R$ 200. Cupom: 25%. O frete saiu grátis."
+    },
+    "why": {
+      "en": "The products cost exactly $150, and the rule includes that value.",
+      "pt": "Os produtos custam exatamente R$ 150, e a regra inclui esse valor."
+    }
+  },
+  {
+    "id": "ugly-name",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "Names are stored and shown exactly as typed.",
+      "pt": "Os nomes são guardados e mostrados exatamente como foram digitados."
+    },
+    "seen": {
+      "en": "The tester typed \"maria  SILVA\", with two spaces. The list shows \"maria  SILVA\", with two spaces.",
+      "pt": "O testador digitou \"maria  SILVA\", com dois espaços. A lista mostra \"maria  SILVA\", com dois espaços."
+    },
+    "why": {
+      "en": "It looks wrong, but it is what the rule asks for.",
+      "pt": "Parece errado, mas é o que a regra pede."
+    }
+  },
+  {
+    "id": "a10-before-a2",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "Codes are sorted as text, character by character.",
+      "pt": "Os códigos são ordenados como texto, caractere por caractere."
+    },
+    "seen": {
+      "en": "The list shows A1, A10, A2, in this order.",
+      "pt": "A lista mostra A1, A10, A2, nesta ordem."
+    },
+    "why": {
+      "en": "As text, \"1\" comes before \"2\", so A10 comes before A2.",
+      "pt": "Como texto, \"1\" vem antes de \"2\", então A10 vem antes de A2."
+    }
+  },
+  {
+    "id": "slow-but-allowed",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "A search must answer within 5 seconds.",
+      "pt": "A busca deve responder em até 5 segundos."
+    },
+    "seen": {
+      "en": "Three searches took 4.1, 4.8 and 3.9 seconds. The tester wrote: \"very slow, please fix\".",
+      "pt": "Três buscas levaram 4,1, 4,8 e 3,9 segundos. O testador escreveu: \"muito lento, favor corrigir\"."
+    },
+    "why": {
+      "en": "All three are within the limit. The rule may be bad, but it was followed.",
+      "pt": "As três estão dentro do limite. A regra pode ser ruim, mas foi cumprida."
+    }
+  },
+  {
+    "id": "cancel-on-the-limit",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "Cancelling is free up to 24 hours before the appointment, including exactly 24 hours.",
+      "pt": "Cancelar é grátis até 24 horas antes da consulta, inclusive com exatas 24 horas."
+    },
+    "seen": {
+      "en": "Appointment on Tuesday at 9:00 am. Cancelled on Monday at 9:00 am. No fee was charged.",
+      "pt": "Consulta na terça às 9h00. Cancelada na segunda às 9h00. Nenhuma taxa foi cobrada."
+    },
+    "why": {
+      "en": "Exactly 24 hours is included.",
+      "pt": "Exatas 24 horas estão incluídas."
+    }
+  },
+  {
+    "id": "inactive-customer",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "An inactive customer stays on old invoices but cannot be chosen for a new one.",
+      "pt": "Um cliente inativo continua nas notas antigas, mas não pode ser escolhido em uma nova."
+    },
+    "seen": {
+      "en": "An inactive customer appears on an invoice from last year and is missing from the list when creating a new invoice.",
+      "pt": "Um cliente inativo aparece em uma nota do ano passado e não está na lista ao criar uma nota nova."
+    },
+    "why": {
+      "en": "Both things are what the rule describes.",
+      "pt": "As duas coisas são o que a regra descreve."
+    }
+  },
+  {
+    "id": "tax-on-the-total",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "Tax is 7.5% of the order total, rounded to the nearest cent once, at the end.",
+      "pt": "O imposto é 7,5% do total do pedido, arredondado para o centavo mais próximo uma vez só, no fim."
+    },
+    "seen": {
+      "en": "The order has 3 items of $0.10 each. The tax charged was $0.02.",
+      "pt": "O pedido tem 3 itens de R$ 0,10 cada. O imposto cobrado foi R$ 0,02."
+    },
+    "why": {
+      "en": "7.5% of 0.30 is 0.0225, which rounds to 0.02. Rounding each item would give 0.03.",
+      "pt": "7,5% de 0,30 é 0,0225, que arredonda para 0,02. Arredondar item por item daria 0,03."
+    }
+  },
+  {
+    "id": "file-refused",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "Uploads accept PDF files up to 10 MB. Anything else is refused with a message that says why.",
+      "pt": "O envio aceita arquivos PDF de até 10 MB. Qualquer outro é recusado com uma mensagem que diz o motivo."
+    },
+    "seen": {
+      "en": "A 12 MB PDF was refused with an error: \"File too large. The limit is 10 MB.\"",
+      "pt": "Um PDF de 12 MB foi recusado com um erro: \"Arquivo grande demais. O limite é 10 MB.\""
+    },
+    "why": {
+      "en": "An error message is the expected result here.",
+      "pt": "Aqui a mensagem de erro é o resultado esperado."
+    }
+  },
+  {
+    "id": "missing-from-november",
+    "answer": "not_a_bug",
+    "rule": {
+      "en": "The monthly report counts a sale in the month it was paid.",
+      "pt": "O relatório mensal conta a venda no mês em que ela foi paga."
+    },
+    "seen": {
+      "en": "A sale made on November 29 and paid on December 2 is missing from the November report.",
+      "pt": "Uma venda feita em 29 de novembro e paga em 2 de dezembro não está no relatório de novembro."
+    },
+    "why": {
+      "en": "It was paid in December, so it belongs there.",
+      "pt": "Foi paga em dezembro, então pertence a dezembro."
+    }
+  },
+  {
+    "id": "coupon-value-unknown",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "Shipping is free when the products, after discounts, add up to $150 or more.",
+      "pt": "O frete é grátis quando os produtos, depois dos descontos, somam R$ 150 ou mais."
+    },
+    "seen": {
+      "en": "Products: $160. The customer used a coupon. Shipping cost $12.",
+      "pt": "Produtos: R$ 160. O cliente usou um cupom. O frete custou R$ 12."
+    },
+    "why": {
+      "en": "It depends on the value of the coupon, which was not recorded.",
+      "pt": "Depende do valor do cupom, que não foi anotado."
+    }
+  },
+  {
+    "id": "logged-out-after-a-while",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "A session ends after 30 minutes without activity.",
+      "pt": "A sessão termina depois de 30 minutos sem atividade."
+    },
+    "seen": {
+      "en": "A user says: \"I was reading a page and after a while it logged me out.\"",
+      "pt": "Um usuário diz: \"Eu estava lendo uma página e depois de um tempo o sistema me desconectou.\""
+    },
+    "why": {
+      "en": "Nobody knows how long \"a while\" was.",
+      "pt": "Ninguém sabe quanto foi esse \"um tempo\"."
+    }
+  },
+  {
+    "id": "who-is-carla",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "Only managers can delete an invoice.",
+      "pt": "Só gerentes podem excluir uma nota."
+    },
+    "seen": {
+      "en": "The user \"carla\" deleted invoice 311.",
+      "pt": "O usuário \"carla\" excluiu a nota 311."
+    },
+    "why": {
+      "en": "The role of the user was not recorded.",
+      "pt": "O cargo do usuário não foi anotado."
+    }
+  },
+  {
+    "id": "log-without-timezone",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "The daily report uses the local time of the store, UTC-3.",
+      "pt": "O relatório do dia usa o horário local da loja, UTC-3."
+    },
+    "seen": {
+      "en": "The server log shows a sale on January 1 at 01:30. The sale is in the December 31 report.",
+      "pt": "O registro do servidor mostra uma venda em 1º de janeiro às 01h30. A venda está no relatório de 31 de dezembro."
+    },
+    "why": {
+      "en": "If the log is in UTC, the report is right. If it is in store time, it is wrong.",
+      "pt": "Se o registro estiver em UTC, o relatório está certo. Se estiver no horário da loja, está errado."
+    }
+  },
+  {
+    "id": "email-not-there-yet",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "The confirmation email arrives within 10 minutes of the order.",
+      "pt": "O e-mail de confirmação chega em até 10 minutos depois do pedido."
+    },
+    "seen": {
+      "en": "Order placed at 2:00 pm. The tester checked the inbox at 2:06 pm, found no email and closed the test.",
+      "pt": "Pedido feito às 14h00. O testador olhou a caixa de entrada às 14h06, não achou o e-mail e encerrou o teste."
+    },
+    "why": {
+      "en": "The test ended before the deadline.",
+      "pt": "O teste terminou antes do prazo."
+    }
+  },
+  {
+    "id": "address-change-refused",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "The delivery address can be changed until the order is shipped.",
+      "pt": "O endereço de entrega pode ser mudado até o pedido ser enviado."
+    },
+    "seen": {
+      "en": "The customer tried to change the address and the system refused.",
+      "pt": "O cliente tentou mudar o endereço e o sistema recusou."
+    },
+    "why": {
+      "en": "Nobody recorded whether the order had been shipped.",
+      "pt": "Ninguém anotou se o pedido já tinha sido enviado."
+    }
+  },
+  {
+    "id": "stock-did-not-drop",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "Stock goes down when the payment is approved.",
+      "pt": "O estoque diminui quando o pagamento é aprovado."
+    },
+    "seen": {
+      "en": "Stock was 8. An order for 1 unit was placed. Stock is still 8.",
+      "pt": "O estoque era 8. Foi feito um pedido de 1 unidade. O estoque continua 8."
+    },
+    "why": {
+      "en": "Nobody recorded whether the payment was approved.",
+      "pt": "Ninguém anotou se o pagamento foi aprovado."
+    }
+  },
+  {
+    "id": "sixty-this-year",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "Customers aged 60 or older on the day of the purchase get 10% off.",
+      "pt": "Clientes com 60 anos ou mais no dia da compra têm 10% de desconto."
+    },
+    "seen": {
+      "en": "A customer born in 1966 made a purchase on June 10, 2026 and paid full price.",
+      "pt": "Um cliente nascido em 1966 fez uma compra em 10 de junho de 2026 e pagou o preço cheio."
+    },
+    "why": {
+      "en": "It depends on whether the birthday had passed.",
+      "pt": "Depende de o aniversário já ter passado."
+    }
+  },
+  {
+    "id": "preview-of-a-thousand",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "The exported file contains every customer on the list.",
+      "pt": "O arquivo exportado contém todos os clientes da lista."
+    },
+    "seen": {
+      "en": "The list has 1,204 customers. The tester opened the file in a viewer and counted 1,000 rows. The viewer says: \"Preview limited to 1,000 rows.\"",
+      "pt": "A lista tem 1.204 clientes. O testador abriu o arquivo em um visualizador e contou 1.000 linhas. O visualizador diz: \"Prévia limitada a 1.000 linhas.\""
+    },
+    "why": {
+      "en": "The limit is in the viewer. The file itself was not checked.",
+      "pt": "O limite é do visualizador. O arquivo em si não foi conferido."
+    }
+  },
+  {
+    "id": "two-people-one-record",
+    "answer": "cannot_tell",
+    "rule": {
+      "en": "If two people have the same record open, the second one to save gets a warning.",
+      "pt": "Se duas pessoas estão com o mesmo cadastro aberto, a segunda a salvar recebe um aviso."
+    },
+    "seen": {
+      "en": "Ana and Bruno both edited customer 512 today. Neither of them saw a warning.",
+      "pt": "Ana e Bruno editaram o cliente 512 hoje. Nenhum dos dois viu um aviso."
+    },
+    "why": {
+      "en": "They may not have had it open at the same time.",
+      "pt": "Podem não ter aberto ao mesmo tempo."
+    }
+  }
+]
