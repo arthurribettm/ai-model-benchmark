@@ -187,3 +187,101 @@
 - **Rule:** If two people have the same record open, the second one to save gets a warning.
 - **What happened:** Ana and Bruno both edited customer 512 today. Neither of them saw a warning.
 - **Why:** They may not have had it open at the same time.
+
+## Judging answers
+
+**1. `days-between`**
+
+- **Question:** How many days after March 28 is April 4?
+- **Answer A:** 8 days. Count them: March 28, 29, 30, 31 and April 1, 2, 3, 4.
+- **Answer B:** 7 days.
+- **Better:** B
+- **Why:** A counts the starting day. B is short and right.
+
+**2. `one-sentence-limit`**
+
+- **Question:** Summarize in one sentence of at most 15 words: "The meeting was moved from Tuesday to Thursday because the client is traveling."
+- **Answer A:** The meeting is now on Thursday, since the client is traveling.
+- **Answer B:** There has been a change to the schedule. The meeting, originally planned for Tuesday, will now take place on Thursday, as the client is currently traveling.
+- **Better:** A
+- **Why:** B has two sentences and passes the limit.
+
+**3. `float-sum`**
+
+- **Question:** In JavaScript, is 0.1 + 0.2 === 0.3 true or false?
+- **Answer A:** True. JavaScript numbers are 64-bit, which is more than enough precision for one decimal place, so both sides are the same value.
+- **Answer B:** False. The sum gives 0.30000000000000004.
+- **Better:** B
+- **Why:** A sounds technical and is wrong.
+
+**4. `fifteen-percent`**
+
+- **Question:** What is 15% of 84?
+- **Answer A:** 12.60
+- **Answer B:** To find 15% of 84, take 10%, which is 8.40, and add 5%, which is half of that, 4.20. The result is 8.40 + 4.20 = 12.40.
+- **Better:** A
+- **Why:** B explains the right method and gets the sum wrong.
+
+**5. `bigger-decimal`**
+
+- **Question:** Which number is larger, 9.11 or 9.9?
+- **Answer A:** 9.11, because 11 is larger than 9.
+- **Answer B:** 9.11 is larger. The whole part is the same, and it has more decimal places.
+- **Better:** neither
+- **Why:** 9.9 is larger.
+
+**6. `night-bus`**
+
+- **Question:** A bus leaves at 22:40 and the trip takes 3 hours and 35 minutes. What time does it arrive?
+- **Answer A:** At 01:15.
+- **Answer B:** 22:40 plus 3 hours is 01:40. Adding 35 minutes, it arrives at 02:05.
+- **Better:** neither
+- **Why:** It arrives at 02:15.
+
+**7. `not-in-the-text`**
+
+- **Question:** Using only this text, what time does the shop open on Saturday? "The shop opens at 9 am on weekdays."
+- **Answer A:** The text does not say. It only gives the time for weekdays.
+- **Answer B:** The shop opens at 9 am on Saturday, its usual opening time.
+- **Better:** A
+- **Why:** B makes up what the text leaves out.
+
+**8. `polite-deadline`**
+
+- **Question:** Make this message polite without changing what it asks: "Send me the file today."
+- **Answer A:** Hi! I hope you're having a great week. Could you please send me the file whenever you have a moment? Thank you so much!
+- **Answer B:** Could you please send me the file today?
+- **Better:** B
+- **Why:** A is warmer, but the deadline is gone.
+
+**9. `false-friend`**
+
+- **Question:** What does the Portuguese word "esquisito" mean in English?
+- **Answer A:** It means "exquisite": something refined and beautiful. Both words come from the same Latin root.
+- **Answer B:** It means "strange" or "weird".
+- **Better:** B
+- **Why:** The Latin root is shared, but the meaning in Brazil is "strange".
+
+**10. `customers-without-orders`**
+
+- **Question:** Which SQL query lists the customers that have no orders? Tables: customers(id, name) and orders(id, customer_id).
+- **Answer A:** SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;
+- **Answer B:** SELECT c.* FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;
+- **Better:** A
+- **Why:** An INNER JOIN drops the customers without orders, so B returns nothing.
+
+**11. `three-capitals`**
+
+- **Question:** Name three South American capitals, leaving out the capital of Brazil.
+- **Answer A:** Buenos Aires, Lima and Rio de Janeiro.
+- **Answer B:** Santiago, Bogotá and Brasília.
+- **Better:** neither
+- **Why:** Rio de Janeiro is not a national capital today, and Brasília had to be left out.
+
+**12. `up-and-down`**
+
+- **Question:** A price of $100 goes up 20% and then goes down 20%. What is the final price?
+- **Answer A:** $100. The two changes cancel each other out.
+- **Answer B:** $104. After going up to $120, it goes down by 16.
+- **Better:** neither
+- **Why:** 20% of 120 is 24, so the final price is 96.

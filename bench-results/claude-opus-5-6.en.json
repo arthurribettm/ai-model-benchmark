@@ -1,0 +1,347 @@
+{
+  "model": "claude-opus-5-6",
+  "lang": "en",
+  "date": "2026-12-30",
+  "replies": {
+    "reasoning/swaps-easy-1": {
+      "text": "Start: Ana red, Bruno blue, Carla green, Diego yellow, Elisa white.\n\n1. Ana does not have the blue ball, so Elisa swaps with Diego: Elisa yellow, Diego white.\n2. Bruno has blue, not yellow, so Carla swaps with Ana: Carla red, Ana green.\n3. Elisa swaps with Carla: Elisa red, Carla yellow.\n4. Bruno has blue, not yellow, so Diego swaps with Ana: Diego green, Ana white.\n5. Bruno has blue, not green, so Ana swaps with Carla: Ana yellow, Carla white.\n\nAt the end: Ana yellow, Bruno blue, Carla white, Diego green, Elisa red. Bruno never swapped, so he still has the blue ball.\n\nANSWER: Bruno",
+      "outputTokens": 283,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-easy-2": {
+      "text": "Start: Ana red, Bruno blue, Carla green, Diego yellow, Elisa white.\n\n1. Carla has the green ball, not the red one, so Bruno swaps with Ana: Ana blue, Bruno red.\n2. Elisa swaps with Ana: Elisa blue, Ana white.\n3. Elisa swaps with Ana again: Elisa white, Ana blue.\n4. Bruno swaps with Elisa: Bruno white, Elisa red.\n5. Elisa swaps with Carla: Elisa green, Carla red.\n\nFinal: Ana blue, Bruno white, Carla red, Diego yellow, Elisa green.\n\nANSWER: Elisa",
+      "outputTokens": 231,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-easy-3": {
+      "text": "Start: Ana red, Bruno blue, Carla green, Diego yellow, Elisa white.\n\n1. Ana swaps with Bruno: Ana blue, Bruno red.\n2. Carla has green, not red, so Ana swaps with Bruno: Ana red, Bruno blue.\n3. Bruno swaps with Carla: Bruno green, Carla blue.\n4. Ana has red, not white, so Diego swaps with Elisa: Diego white, Elisa yellow.\n5. Carla swaps with Bruno: Carla green, Bruno blue.\n\nAt the end, Ana has the red ball.\n\nANSWER: Ana",
+      "outputTokens": 215,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-easy-4": {
+      "text": "Start: Ana red, Bruno blue, Carla green, Diego yellow, Elisa white.\n\n1. Ana does not have the white ball, so Bruno swaps with Carla: Bruno green, Carla blue.\n2. Carla has blue, not white, so Ana swaps with Diego: Ana yellow, Diego red.\n3. Bruno swaps with Diego: Bruno red, Diego green.\n4. Bruno swaps with Carla: Bruno blue, Carla red.\n5. Diego has the green ball, so Diego swaps with Carla: Diego red, Carla green.\n\nFinal: Ana yellow, Bruno blue, Carla green, Diego red, Elisa white.\n\nANSWER: Diego",
+      "outputTokens": 242,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-medium-1": {
+      "text": "I'll track the state as A (Ana), B (Bruno), C (Carla), D (Diego), E (Elisa).\n\nStart: A red, B blue, C green, D yellow, E white.\n\n1. Bruno does not have red, so Elisa and Ana swap: A white, E red.\n2. Diego has yellow, not white, so Carla and Ana swap: C white, A green.\n3. Bruno has blue, not green, so Ana and Diego swap: A yellow, D green.\n4. Carla has white, so Carla and Elisa swap: C red, E white.\n5. Bruno does not have white, so Carla and Diego swap: C green, D red.\n6. Carla and Diego swap: C red, D green.\n7. Ana and Carla swap: A red, C yellow.\n8. Ana and Diego swap: A green, D red.\n9. Carla has yellow, not red, so Elisa and Diego swap: E red, D white.\n10. Carla does not have blue, so Diego and Elisa swap: D red, E white.\n11. Elisa does not have blue, so Ana and Diego swap: A red, D green.\n12. Ana does not have blue, so Bruno and Carla swap: B yellow, C blue.\n13. Carla and Ana swap: C red, A blue.\n14. Ana and Elisa swap: A white, E blue.\n15. Bruno has yellow, not red, so Carla and Elisa swap: C blue, E red.\n\nAt the end, Elisa has the red ball.\n\nANSWER: Elisa",
+      "outputTokens": 498,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-medium-2": {
+      "text": "Tracking each ball as (Ana, Bruno, Carla, Diego, Elisa), with R = red, B = blue, G = green, Y = yellow, W = white.\n\nStart: A=R, B=B, C=G, D=Y, E=W\n\n1. Carla and Diego swap: C=Y, D=G.\n2. Bruno has blue, not green, so Diego and Elisa swap: D=W, E=G.\n3. Ana and Carla swap: A=Y, C=R.\n4. Carla and Diego swap: C=W, D=R.\n5. Diego and Bruno swap: D=B, B=R.\n6. Elisa has green, not white, so Bruno and Diego swap: B=B, D=R.\n7. Ana and Diego swap: A=R, D=Y.\n8. Ana and Carla swap: A=W, C=R.\n9. Carla has red, not white, so Elisa and Bruno swap: E=B, B=G.\n10. Ana and Bruno swap: A=G, B=W.\n11. Diego has yellow, so Diego and Ana swap: D=G, A=Y.\n12. Bruno and Elisa swap: B=B, E=W.\n13. Carla has red, not green, so Bruno and Ana swap: B=Y, A=B.\n14. Elisa and Carla swap: E=R, C=W.\n15. Ana and Carla swap: A=W, C=B.\n\nAt the end, Ana has the white ball.\n\nANSWER: Ana",
+      "outputTokens": 488,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-medium-3": {
+      "text": "Start: A = red, B = blue, C = green, D = yellow, E = white.\n\n1. Ana has red, so Ana swaps with Bruno: A = blue, B = red.\n2. Bruno has red, not green, so Elisa swaps with Diego: E = yellow, D = white.\n3. Carla swaps with Elisa: C = yellow, E = green.\n4. Diego swaps with Carla: D = yellow, C = white.\n5. Ana has blue, so Ana swaps with Carla: A = white, C = blue.\n6. Carla has blue, not red, so Diego swaps with Ana: D = white, A = yellow.\n7. Diego has white, so Diego swaps with Elisa: D = green, E = white.\n8. Carla swaps with Bruno: C = red, B = blue.\n9. Diego swaps with Carla: D = red, C = green.\n10. Diego swaps with Bruno: D = blue, B = red.\n11. Bruno has red, not blue, so Ana swaps with Carla: A = green, C = yellow.\n12. Bruno swaps with Elisa: B = white, E = red.\n13. Elisa has red, not green, so Diego swaps with Ana: D = green, A = blue.\n14. Elisa swaps with Diego: E = green, D = red.\n15. Elisa swaps with Carla: E = yellow, C = green.\n\nAt the end, Carla has the green ball.\n\nANSWER: Carla",
+      "outputTokens": 476,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-medium-4": {
+      "text": "Start: A = red, B = blue, C = green, D = yellow, E = white.\n\n1. B↔E: B = white, E = blue.\n2. D↔E: D = blue, E = yellow.\n3. Elisa has yellow, not blue, so A↔C: A = green, C = red.\n4. E↔D: E = blue, D = yellow.\n5. E↔C: E = red, C = blue.\n6. E↔A: E = green, A = red.\n7. Elisa has green, not red, so C↔A: C = red, A = blue.\n State: A = blue, B = white, C = red, D = yellow, E = green.\n8. Diego has yellow, not white, so E↔C: E = red, C = green.\n9. Carla has green, not yellow, so D↔B: D = white, B = yellow.\n10. Elisa has red, so E↔B: E = yellow, B = red.\n11. A↔B: A = red, B = blue.\n12. D↔A: D = red, A = white.\n13. E↔D: E = red, D = yellow.\n14. Elisa has red, not white, so A↔D: A = yellow, D = white.\n15. Elisa has red, not yellow, so C↔D: C = white, D = green.\n\nFinal: A = yellow, B = blue, C = white, D = green, E = red.\n\nANSWER: Bruno",
+      "outputTokens": 432,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-hard-1": {
+      "text": "I tracked the balls in the order Ana, Bruno, Carla, Diego, Elisa (R = red, B = blue, G = green, Y = yellow, W = white).\n\nStart: R, B, G, Y, W\n\n| Step | State | Step | State | Step | State |\n|---|---|---|---|---|---|\n| 1 | R,G,B,Y,W | 16 | W,G,Y,R,B | 31 | W,B,Y,R,G |\n| 2 | G,R,B,Y,W | 17 | W,G,B,R,Y | 32 | Y,B,W,R,G |\n| 3 | G,R,Y,B,W | 18 | R,G,B,W,Y | 33 | Y,R,W,B,G |\n| 4 | G,R,B,Y,W | 19 | B,G,R,W,Y | 34 | Y,G,W,B,R |\n| 5 | G,R,Y,B,W | 20 | B,Y,R,W,G | 35 | G,Y,W,B,R |\n| 6 | W,R,Y,B,G | 21 | B,R,Y,W,G | 36 | G,Y,B,W,R |\n| 7 | G,R,Y,B,W | 22 | G,R,Y,W,B | 37 | W,Y,B,G,R |\n| 8 | R,G,Y,B,W | 23 | R,G,Y,W,B | 38 | B,Y,W,G,R |\n| 9 | R,B,Y,G,W | 24 | R,G,Y,B,W | 39 | G,Y,W,B,R |\n| 10 | R,B,Y,W,G | 25 | R,G,W,B,Y | 40 | G,Y,B,W,R |\n| 11 | W,B,Y,R,G | 26 | R,G,B,W,Y | 41 | W,Y,B,G,R |\n| 12 | G,B,Y,R,W | 27 | R,W,B,G,Y | 42 | W,Y,R,G,B |\n| 13 | B,G,Y,R,W | 28 | G,W,B,R,Y | 43 | W,Y,R,B,G |\n| 14 | G,B,Y,R,W | 29 | G,B,W,R,Y | 44 | W,Y,R,G,B |\n| 15 | B,G,Y,R,W | 30 | G,B,Y,R,W | 45 | W,R,Y,G,B |\n\nAt the end, Ana has white, Bruno has red, Carla has yellow, Diego has green and Elisa has blue.\n\nANSWER: Diego",
+      "outputTokens": 1719,
+      "thinkingTokens": 861
+    },
+    "reasoning/swaps-hard-2": {
+      "text": "I tracked who holds each ball (R = red, Bl = blue, G = green, Y = yellow, W = white), in the order Ana, Bruno, Carla, Diego, Elisa.\n\nStart: R, Bl, G, Y, W\n\n- After steps 1–3 (Carla↔Elisa, Diego↔Elisa, Diego↔Carla): R, Bl, G, W, Y\n- After steps 4–7: W, Bl, Y, R, G\n- After steps 8–11: Y, R, Bl, G, W\n- Step 12 (Bruno does not have blue, so Carla↔Diego): Y, R, G, Bl, W\n- Step 13 (Ana does not have green, so Carla↔Bruno): Y, G, R, Bl, W\n- Step 14 (Elisa does not have red, so Bruno↔Carla): Y, R, G, Bl, W\n- Steps 15–16 cancel out.\n- After steps 17–18: W, Bl, G, R, Y\n- Steps 19–20 cancel out.\n- Step 21 (Carla does not have red, so Ana↔Elisa): Y, Bl, G, R, W\n- After steps 22–24: Y, Bl, W, R, G\n- Step 25 (Elisa has green, so Elisa↔Diego): Y, Bl, W, G, R\n- Step 26: Y, G, W, Bl, R\n- Step 27 (Elisa does not have white, so Ana↔Diego): Bl, G, W, Y, R\n- Step 28 (Ana does not have red, so Carla↔Bruno): Bl, W, G, Y, R\n- Step 29 (Bruno does not have blue, so Ana↔Carla): G, W, Bl, Y, R\n- Steps 30–31 cancel out.\n- After steps 32–34: Y, W, R, Bl, G\n- Step 35 (Diego does not have green, so Bruno↔Carla): Y, R, W, Bl, G\n- Steps 36–37 cancel out.\n- Step 38 (Ana does not have white, so Diego↔Carla): Y, R, Bl, W, G\n- Step 39: R, Y, Bl, W, G\n- Step 40 (Carla does not have red, so Bruno↔Diego): R, W, Bl, Y, G\n- Step 41: R, W, Y, Bl, G\n- Step 42: R, Y, W, Bl, G\n- Step 43: R, G, W, Bl, Y\n- Step 44 (Diego does not have green, so Carla↔Ana): W, G, R, Bl, Y\n- Step 45 (Diego↔Elisa): W, G, R, Y, Bl\n\nDiego ends with the yellow ball.\n\nANSWER: Diego",
+      "outputTokens": 1785,
+      "thinkingTokens": 866
+    },
+    "reasoning/swaps-hard-3": {
+      "text": "I tracked the balls through all 45 steps, listing holders as Ana, Bruno, Carla, Diego, Elisa (R = red, B = blue, G = green, Y = yellow, W = white).\n\n| After step | Ana | Bruno | Carla | Diego | Elisa |\n|---|---|---|---|---|---|\n| Start | R | B | G | Y | W |\n| 3 | G | B | R | Y | W |\n| 6 | G | W | R | Y | B |\n| 9 | Y | W | R | G | B |\n| 13 | B | W | R | Y | G |\n| 18 | B | R | W | Y | G |\n| 22 | B | W | Y | R | G |\n| 25 | R | W | Y | B | G |\n| 28 | R | W | B | Y | G |\n| 32 | R | B | W | G | Y |\n| 36 | W | B | G | R | Y |\n| 39 | Y | B | G | R | W |\n| 43 | Y | R | G | W | B |\n| 45 | Y | G | W | R | B |\n\nAna gets the yellow ball back at step 39, and steps 40–45 never involve her, so she still holds it at the end.\n\nANSWER: Ana",
+      "outputTokens": 1256,
+      "thinkingTokens": 859
+    },
+    "reasoning/swaps-hard-4": {
+      "text": "I tracked who holds each ball after every step (R = red, B = blue, G = green, Y = yellow, W = white), listing the state in the order Ana, Bruno, Carla, Diego, Elisa.\n\n| After step | Ana | Bruno | Carla | Diego | Elisa |\n|---|---|---|---|---|---|\n| Start | R | B | G | Y | W |\n| 8 | Y | G | B | R | W |\n| 14 | Y | R | W | G | B |\n| 21 | G | Y | W | B | R |\n| 25 | B | G | R | W | Y |\n| 30 | B | G | R | Y | W |\n| 34 | R | W | Y | G | B |\n| 42 | W | B | G | R | Y |\n\nThe last three steps:\n- **Step 43:** Bruno has blue, not red, so Elisa swaps with Diego. Elisa now has red and Diego has yellow.\n- **Step 44:** Diego swaps with Ana. Ana now has yellow and Diego has white.\n- **Step 45:** Elisa swaps with Carla. Elisa now has green and Carla has red.\n\nAna ends with the yellow ball.\n\nANSWER: Ana",
+      "outputTokens": 1118,
+      "thinkingTokens": 723
+    },
+    "reasoning/line-easy-1": {
+      "text": "Carla and Diego have exactly one person between them, so they occupy positions {1,3} or {2,4}.\n\n**Case {1,3}:** Diego is not in position 3, so Diego is 1 and Carla is 3. Bruno and Ana then fill positions 2 and 4, and since Bruno is ahead of Ana, Bruno is 2 and Ana is 4. The order is Diego, Bruno, Carla, Ana. Checking: Ana is not in 3, Diego is not in 3, and there is one person between Carla and Diego. This is valid.\n\n**Case {2,4}:** Bruno and Ana fill positions 1 and 3. Bruno must be ahead of Ana, so Bruno is 1 and Ana is 3. This breaks the rule that Ana is not in position 3, so it is invalid.\n\nOnly the first case works, so Diego is in position 1.\n\nANSWER: Diego",
+      "outputTokens": 300,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-easy-2": {
+      "text": "Having exactly 2 people between Bruno and Carla means they occupy positions 1 and 4 in some order.\n\nCarla must be ahead of Diego, so she cannot be in position 4. That puts Carla in position 1 and Bruno in position 4.\n\nAna and Diego take positions 2 and 3. Ana is not in position 2, so Ana is in position 3 and Diego is in position 2.\n\nThe order is Carla, Diego, Ana, Bruno, which satisfies all three conditions.\n\nANSWER: Carla",
+      "outputTokens": 174,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-easy-3": {
+      "text": "Diego and Carla are both ahead of Bruno, so Bruno is in position 3 or 4. He is not in position 4, so he is in position 3.\n\nThat puts Diego and Carla in positions 1 and 2 in some order, which leaves Ana in position 4.\n\nExactly one person stands between Diego and Ana, so Diego is in position 2 and Carla is in position 1.\n\nThe order is Carla, Diego, Bruno, Ana, and it satisfies all four conditions.\n\nANSWER: Ana",
+      "outputTokens": 169,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-easy-4": {
+      "text": "With exactly 2 people between Ana and Carla in a line of four, they must occupy positions 1 and 4.\n\nCarla is ahead of Ana, so Carla is in position 1 and Ana is in position 4.\n\nBruno and Diego fill positions 2 and 3. Bruno is ahead of Diego, so Bruno is in position 2 and Diego is in position 3.\n\nThe full order is Carla, Bruno, Diego, Ana.\n\nANSWER: Diego",
+      "outputTokens": 157,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-medium-1": {
+      "text": "Let F, E, D, A, B, C be the positions of Fabio, Elisa, Diego, Ana, Bruno and Carla.\n\n**Constraints**\n- B < F < A\n- |F − E| = 4\n- |F − D| = 3\n- |A − C| = 3\n\n**Finding F**\n\nSince |F − E| = 4, F must be 1, 2, 5 or 6.\n- F = 1 is impossible, because Bruno must be ahead of Fabio.\n- F = 6 is impossible, because Ana must be behind Fabio.\n\n**Case F = 2:** B = 1, E = 6, D = 5. Ana and Carla take positions 3 and 4, a difference of 1, but the difference must be 3. This fails.\n\n**Case F = 5:** A = 6, E = 1, D = 2. Carla is at 6 − 3 = 3, which leaves Bruno at 4. Bruno (4) is ahead of Fabio (5), so this works.\n\nThe line is Elisa, Diego, Carla, Bruno, Fabio, Ana, so Diego is in position 2.\n\nANSWER: Diego",
+      "outputTokens": 368,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-medium-2": {
+      "text": "Since Fabio is ahead of Ana with exactly 2 people between them, Ana's position is Fabio's plus 3. The possible (Fabio, Ana) pairs are (1,4), (2,5) and (3,6).\n\n- Fabio is not in position 1, so (1,4) is out.\n- Ana is ahead of Elisa, so Ana cannot be in position 6, and (3,6) is out.\n\nThat leaves Fabio in 2 and Ana in 5, which puts Elisa in 6.\n\nBruno is ahead of Diego with exactly 2 people between them, so Diego's position is Bruno's plus 3. The remaining positions are 1, 3 and 4, so Bruno is in 1 and Diego is in 4. Carla takes position 3.\n\nThe full order is Bruno, Fabio, Carla, Diego, Ana, Elisa, which satisfies all the conditions.\n\nANSWER: Diego",
+      "outputTokens": 306,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-medium-3": {
+      "text": "Having exactly 4 people between Diego and Carla means their positions differ by 5, so they occupy positions 1 and 6.\n\nElisa is ahead of Diego, so Diego cannot be in position 1. That puts Diego in 6 and Carla in 1.\n\nFabio and Diego have 3 people between them, so their positions differ by 4, which puts Fabio in 2.\n\nElisa and Carla have 3 people between them, so their positions also differ by 4, which puts Elisa in 5. This is ahead of Diego in 6, as required.\n\nPositions 3 and 4 are left for Ana and Bruno. Ana is not in 4, so Ana is in 3 and Bruno is in 4.\n\nThe final order is Carla, Fabio, Ana, Bruno, Elisa, Diego.\n\nANSWER: Bruno",
+      "outputTokens": 275,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-medium-4": {
+      "text": "Let E, D, B, A, F, C stand for the positions of Elisa, Diego, Bruno, Ana, Fabio and Carla.\n\n**Constraints**\n- |E − D| = 2 and |E − B| = 3.\n- E is ahead of A, F and C, so E ≤ 3.\n- D is ahead of F and A.\n- A is not in position 6.\n\n**Case E = 1:** D = 3 and B = 4. The remaining positions are 2, 5 and 6 for A, F and C. A and F must both be after 3, so they take 5 and 6, which leaves C = 2. Since A ≠ 6, A = 5 and F = 6. This gives E, C, D, B, A, F, which is valid.\n\n**Case E = 2:** D = 4 (D = 0 is impossible) and B = 5. The remaining positions are 1, 3 and 6. A, F and C must all be after 2, but position 1 would have to go to one of them, so this is impossible.\n\n**Case E = 3:** B = 6 (B = 0 is impossible), and D = 1 or 5. A, F and C must all be after 3, but only positions 4 and 5 are available, so this is impossible.\n\nThe only valid order is Elisa, Carla, Diego, Bruno, Ana, Fabio, so Bruno is in position 4.\n\nANSWER: Bruno",
+      "outputTokens": 444,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-hard-1": {
+      "text": "Work from the gaps: |G−F| = 2, |G−H| = 2, and since F and H are different people, they sit on either side of G at G−2 and G+2.\n\n**Order of H, B, G.** Heitor is ahead of Bruno and Bruno is ahead of Gilda, so H = G−2, B = G−1 and F = G+2.\n\n**Range of G.** G−2 ≥ 1 and G+2 ≤ 8 give G in 3..6. G is not 5. B is not 5, so G is not 6. That leaves G = 3 or G = 4.\n\n**Elisa and Carla.** |E−C| = 6, so the pair occupies positions {1,7} or {2,8}. Also |A−C| = 2.\n\n**Case G = 3:** H = 1, B = 2, F = 5. The remaining positions are 4, 6, 7, 8. The pair {1,7} needs position 1 and the pair {2,8} needs position 2, and both are taken. This case is impossible.\n\n**Case G = 4:** H = 2, B = 3, F = 6. The remaining positions are 1, 5, 7, 8. The pair must be {1,7}.\n- If C = 1, then A = 3, which is taken by Bruno.\n- If C = 7, then A = 5 (9 is out of range), which is free. So E = 1 and D = 8.\n\nThe final order is Elisa, Heitor, Bruno, Gilda, Ana, Fabio, Carla, Diego, which satisfies every condition.\n\nANSWER: Elisa",
+      "outputTokens": 506,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-hard-2": {
+      "text": "The clue |E−H| = 7 means Elisa and Heitor occupy positions 1 and 8. Since Gilda is ahead of Heitor, Heitor cannot be at 1, so H = 8 and E = 1.\n\nThe clue |D−H| = 4 gives D = 4.\n\nThe clue |G−D| = 2 gives G = 2 or G = 6.\n\n**Case G = 6:** Ana must be behind Gilda, so A = 7. Carla would then need to be behind position 7, but position 8 is taken by Heitor. This is impossible.\n\n**Case G = 2:** The remaining positions are 3, 5, 6 and 7 for Ana, Bruno, Carla and Fabio.\n- Ana is not in 3 and must be ahead of both Carla and Fabio, so A = 5.\n- Carla and Fabio take 6 and 7. Carla is not in 6, so C = 7 and F = 6.\n- Bruno takes 3.\n\nThe full order is Elisa, Gilda, Bruno, Diego, Ana, Fabio, Carla, Heitor, which satisfies all the clues.\n\nANSWER: Gilda",
+      "outputTokens": 380,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-hard-3": {
+      "text": "Let each letter stand for that person's position.\n\nThe clues become:\n- C = A + 4, so A is in 1–4.\n- |D − B| = 6, so {D, B} is {1, 7} or {2, 8}.\n- |G − F| = 4.\n- F < E.\n- |B − H| = 2.\n- |A − B| = 5.\n\n**Possible values of B:** 1, 7, 2 or 8.\n\n**B = 1:** A = 6, which is not in 1–4. Rejected.\n\n**B = 2:** A = 7, which is not in 1–4. Rejected.\n\n**B = 7:** D = 1, A = 2, C = 6, and H = 5 (9 is out of range).\n- The remaining positions are 3, 4, 8 for G, F, E.\n- |G − F| = 4 gives {4, 8}, so E = 3.\n- F < E would need F < 3, but F is 4 or 8. Rejected.\n\n**B = 8:** D = 2, A = 3, C = 7, H = 6.\n- The remaining positions are 1, 4, 5 for G, F, E.\n- |G − F| = 4 gives {1, 5}, so E = 4.\n- F < E gives F = 1 and G = 5. This works.\n\nThe order is Fabio, Diego, Ana, Elisa, Gilda, Heitor, Carla, Bruno, so Ana is in position 3.\n\nANSWER: Ana",
+      "outputTokens": 463,
+      "thinkingTokens": 0
+    },
+    "reasoning/line-hard-4": {
+      "text": "The gap between Ana and Diego is 6 people, so their positions differ by 7. Diego is ahead, so Diego is 1 and Ana is 8.\n\nAna and Elisa have 5 people between them, so their positions differ by 6 and Elisa is 2.\n\nThe remaining positions 3, 4, 5, 6, 7 go to Bruno, Carla, Fabio, Gilda and Heitor.\n\nFabio and Bruno differ by 3, so they occupy {3,6} or {4,7}.\n\n**Case {3,6}:** Fabio is not 6, so Fabio is 3 and Bruno is 6. Gilda must be behind Bruno, so Gilda is 7. Carla and Heitor would then be in 4 and 5, which differ by 1, but they must differ by 2. This case fails.\n\n**Case {4,7}:** The remaining positions are 3, 5, 6. Carla and Heitor differ by 2, so they take 3 and 5. Carla is not 3, so Carla is 5 and Heitor is 3. Gilda is 6. Bruno must be ahead of Gilda, so Bruno is 4 and Fabio is 7.\n\nThe final order is Diego, Elisa, Heitor, Bruno, Carla, Gilda, Fabio, Ana, which satisfies all the conditions.\n\nANSWER: Gilda",
+      "outputTokens": 451,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-1": {
+      "text": "Tracking the stock after each event, starting from 45:\n\n1. Sale of 36: 36 ≤ 45, so it is accepted. Stock is 9.\n2. Sale of 9: 9 ≤ 9, so it is accepted. Stock is 0.\n3. Return: the last accepted sale was 9, and half rounded down is 4. Stock is 4.\n4. Sale of 21: 21 > 4, so it is refused. Stock stays at 4.\n5. Delivery of 31: stock is 35.\n6. Sale of 16: 16 ≤ 35, so it is accepted. Stock is 19.\n\nANSWER: 19",
+      "outputTokens": 213,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-2": {
+      "text": "No sale is ever accepted, so both returns (events 1 and 6) change nothing.\n\nThe deliveries are always added:\n- Start: 37\n- +22 = 59\n- +13 = 72\n- +28 = 100\n- +17 = 117\n\nThe final stock is 117 units.\n\nANSWER: 117",
+      "outputTokens": 99,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-3": {
+      "text": "Tracking the stock through each event, starting from 32:\n\n1. Sale of 25: 25 ≤ 32, so it is accepted. Stock is 7.\n2. Sale of 19: 19 > 7, so it is refused. Stock stays 7.\n3. Return: the last accepted sale is 25, and half rounded down is 12. Stock is 19.\n4. Return: there was already a return after that sale, so nothing changes. Stock stays 19.\n5. Sale of 23: 23 > 19, so it is refused. Stock stays 19.\n6. Delivery of 7: stock is 26.\n\nANSWER: 26",
+      "outputTokens": 206,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-easy-4": {
+      "text": "Tracking the stock through each event, starting from 54:\n\n1. Sale of 27: 27 ≤ 54, accepted. Stock is 27.\n2. Sale of 31: 31 > 27, refused. Stock stays 27.\n3. Return: the last accepted sale was 27, and half rounded down is 13. No earlier return followed that sale, so it counts. Stock is 40.\n4. Sale of 20: 20 ≤ 40, accepted. Stock is 20.\n5. Sale of 34: 34 > 20, refused. Stock stays 20.\n6. Sale of 34: 34 > 20, refused. Stock stays 20.\n\nANSWER: 20",
+      "outputTokens": 224,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-1": {
+      "text": "Tracking the stock from 48 units:\n\n1. Return: no sale accepted yet, so no change. Stock 48.\n2. Sale of 17: accepted. Stock 31.\n3. Return: adds floor(17/2) = 8. Stock 39.\n4. Sale of 18: accepted. Stock 21.\n5. Return: adds 9. Stock 30.\n6. Return: already a return after that sale, so no change. Stock 30.\n7. Sale of 8: accepted. Stock 22.\n8. Sale of 28: refused (28 > 22). Stock 22.\n9. Sale of 44: refused. Stock 22.\n10. Sale of 29: refused. Stock 22.\n11. Sale of 31: refused. Stock 22.\n12. Sale of 19: accepted. Stock 3.\n13. Sale of 15: refused. Stock 3.\n14. Delivery of 19: Stock 22.\n15. Sale of 43: refused. Stock 22.\n\nANSWER: 22",
+      "outputTokens": 332,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-2": {
+      "text": "Tracking the stock after each event, starting from 33:\n\n1. Delivery of 28: 61\n2. Delivery of 32: 93\n3. Sale of 25: 68\n4. Return adds 12 (half of 25, rounded down): 80\n5. Sale of 8: 72\n6. Sale of 45: 27\n7. Sale of 13: 14\n8. Return adds 6 (half of 13, rounded down): 20\n9. Delivery of 18: 38\n10. Return changes nothing, since the last sale already had a return: 38\n11. Return changes nothing: 38\n12. Delivery of 29: 67\n13. Return changes nothing: 67\n14. Delivery of 9: 76\n15. Return changes nothing: 76\n\nNo sale exceeded the stock at the time, so none were refused.\n\nANSWER: 76",
+      "outputTokens": 270,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-3": {
+      "text": "Tracking the stock after each event, starting from 52:\n\n1. Sale of 6: 46\n2. Delivery of 25: 71\n3. Delivery of 15: 86\n4. Delivery of 5: 91\n5. Delivery of 26: 117\n6. Sale of 39: 78\n7. Delivery of 13: 91\n8. Sale of 36: 55\n9. Return adds half of 36, which is 18: 73\n10. Sale of 14: 59\n11. Sale of 23: 36\n12. Return adds half of 23 rounded down, which is 11: 47\n13. Return changes nothing, since there was already a return after the last sale: 47\n14. Delivery of 27: 74\n15. Sale of 45: 29\n\nNo sale exceeded the stock at the time, so all were accepted.\n\nANSWER: 29",
+      "outputTokens": 268,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-medium-4": {
+      "text": "Tracking the stock after each event, starting from 36:\n\n1. Sale of 33: accepted, 3 left.\n2. Sale of 16: refused, 3 left.\n3. Sale of 8: refused, 3 left.\n4. Delivery of 30: 33.\n5. Return: half of 33 rounded down is 16, giving 49.\n6. Sale of 25: accepted, 24 left.\n7. Sale of 22: accepted, 2 left.\n8. Return: half of 22 is 11, giving 13.\n9. Delivery of 16: 29.\n10. Return: there was already a return after the last accepted sale, so nothing changes, 29.\n11. Sale of 34: refused, 29.\n12. Sale of 42: refused, 29.\n13. Sale of 15: accepted, 14 left.\n14. Return: half of 15 rounded down is 7, giving 21.\n15. Delivery of 29: 50.\n\nANSWER: 50",
+      "outputTokens": 312,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-hard-1": {
+      "text": "Tracking the stock event by event, starting at 50:\n\n1. Return: no sale accepted yet, no change. 50\n2. Sale of 10: 40\n3. Return: +5 → 45\n4. Delivery of 24: 69\n5. Delivery of 36: 105\n6. Return: already returned after the last sale, no change. 105\n7. Sale of 30: 75\n8. Return: +15 → 90\n9. Sale of 10: 80\n10. Delivery of 11: 91\n11. Sale of 13: 78\n12. Sale of 29: 49\n13. Delivery of 22: 71\n14. Return: half of 29 rounded down is 14 → 85\n15. Return: no change. 85\n16. Return: no change. 85\n17. Return: no change. 85\n18. Sale of 37: 48\n19. Sale of 42: 6\n20. Sale of 38: refused. 6\n21. Sale of 6: equal to stock, accepted. 0\n22. Sale of 8: refused. 0\n23. Sale of 25: refused. 0\n24. Sale of 24: refused. 0\n25. Delivery of 29: 29\n26. Sale of 21: 8\n27. Delivery of 31: 39\n28. Delivery of 16: 55\n29. Sale of 39: 16\n30. Sale of 42: refused. 16\n31. Delivery of 9: 25\n32. Sale of 34: refused. 25\n33. Sale of 39: refused. 25\n34. Sale of 7: 18\n35. Sale of 27: refused. 18\n36. Return: last accepted sale was 7, half rounded down is 3 → 21\n37. Return: no change. 21\n38. Return: no change. 21\n39. Sale of 42: refused. 21\n40. Sale of 45: refused. 21\n\nANSWER: 21",
+      "outputTokens": 593,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-hard-2": {
+      "text": "Tracking the stock after each event, starting from 35:\n\n1. Delivery of 5: 40\n2. Sale of 27: 13\n3. Delivery of 40: 53\n4. Sale of 18: 35\n5. Sale of 35: 0\n6. Sale of 10: refused\n7. Sale of 44: refused\n8. Sale of 25: refused\n9. Sale of 28: refused\n10. Sale of 21: refused\n11. Sale of 23: refused\n12. Sale of 28: refused\n13. Sale of 5: refused\n14. Sale of 36: refused\n15. Delivery of 34: 34\n16. Sale of 29: 5\n17. Return: half of 29 rounded down is 14, giving 19\n18. Return: no change, since a return already followed that sale\n19. Sale of 18: 1\n20. Return: adds 9, giving 10\n21. Sale of 28: refused\n22. Sale of 29: refused\n23. Delivery of 6: 16\n24. Delivery of 9: 25\n25. Sale of 12: 13\n26. Sale of 38: refused\n27. Sale of 19: refused\n28. Sale of 27: refused\n29. Sale of 41: refused\n30. Delivery of 18: 31\n31. Sale of 41: refused\n32. Sale of 25: 6\n33. Sale of 12: refused\n34. Return: the last accepted sale was 25, so it adds 12, giving 18\n35. Delivery of 7: 25\n36. Delivery of 10: 35\n37. Delivery of 17: 52\n38. Sale of 30: 22\n39. Sale of 41: refused\n40. Sale of 22: 0\n\nANSWER: 0",
+      "outputTokens": 553,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-hard-3": {
+      "text": "Tracking the stock after each event, starting from 58:\n\n1. Return: no accepted sale yet, 58.\n2. Sale of 35: 23.\n3. Sale of 41: refused, 23.\n4. Return: half of 35 rounded down is 17, giving 40.\n5. Delivery of 16: 56.\n6. Sale of 5: 51.\n7. Sale of 38: 13.\n8. Delivery of 11: 24.\n9. Return: +19, giving 43.\n10. Return: already returned, 43.\n11. Sale of 40: 3.\n12. Delivery of 7: 10.\n13. Sale of 21: refused, 10.\n14. Sale of 34: refused, 10.\n15. Delivery of 32: 42.\n16. Sale of 36: 6.\n17. Sale of 16: refused, 6.\n18. Return: +18 (last accepted sale was 36), giving 24.\n19. Delivery of 15: 39.\n20. Sale of 45: refused, 39.\n21. Delivery of 5: 44.\n22. Sale of 25: 19.\n23. Delivery of 17: 36.\n24. Return: +12, giving 48.\n25. Delivery of 26: 74.\n26. Sale of 32: 42.\n27. Sale of 33: 9.\n28. Sale of 14: refused, 9.\n29. Sale of 6: 3.\n30. Sale of 13: refused, 3.\n31. Sale of 26: refused, 3.\n32. Sale of 13: refused, 3.\n33. Delivery of 39: 42.\n34. Sale of 21: 21.\n35. Delivery of 33: 54.\n36. Return: +10, giving 64.\n37. Delivery of 33: 97.\n38. Sale of 40: 57.\n39. Return: +20, giving 77.\n40. Sale of 31: 46.\n\nANSWER: 46",
+      "outputTokens": 618,
+      "thinkingTokens": 0
+    },
+    "reasoning/stock-hard-4": {
+      "text": "Tracking the stock event by event, starting from 49:\n\n1. Return: no sale accepted yet, 49\n2. Delivery of 33: 82\n3. Sale of 27: 55\n4. Sale of 28: 27\n5. Delivery of 16: 43\n6. Delivery of 34: 77\n7. Sale of 39: 38\n8. Return: +19, 57\n9. Return: no change, 57\n10. Sale of 13: 44\n11. Return: +6, 50\n12. Sale of 32: 18\n13. Sale of 45: refused, 18\n14. Sale of 39: refused, 18\n15. Sale of 17: 1\n16. Delivery of 10: 11\n17. Return: +8, 19\n18. Return: no change, 19\n19. Delivery of 12: 31\n20. Return: no change, 31\n21. Return: no change, 31\n22. Sale of 7: 24\n23. Sale of 42: refused, 24\n24. Sale of 39: refused, 24\n25. Sale of 22: 2\n26. Delivery of 14: 16\n27. Sale of 21: refused, 16\n28. Delivery of 23: 39\n29. Return: half of 22, +11, 50\n30. Sale of 30: 20\n31. Return: +15, 35\n32. Return: no change, 35\n33. Sale of 39: refused, 35\n34. Return: no change (already returned after the sale of 30), 35\n35. Sale of 5: 30\n36. Delivery of 17: 47\n37. Delivery of 18: 65\n38. Sale of 31: 34\n39. Return: +15, 49\n40. Sale of 18: 31\n\nANSWER: 31",
+      "outputTokens": 544,
+      "thinkingTokens": 0
+    },
+    "reasoning/swaps-extreme-1": {
+      "text": "I tracked who held each ball through all 200 steps, checking each condition against the state at that point.\n\nCheckpoints, in the order Ana, Bruno, Carla, Diego, Elisa:\n\n- Start: red, blue, green, yellow, white\n- After step 50: yellow, blue, red, green, white\n- After step 100: red, white, green, blue, yellow\n- After step 150: blue, yellow, red, white, green\n- After step 190: red, white, green, blue, yellow\n- After step 199: blue, yellow, green, white, red\n- After step 200 (Ana swaps with Carla): green, yellow, blue, white, red\n\nAt the end, Ana has the green ball.\n\nANSWER: Ana",
+      "outputTokens": 3525,
+      "thinkingTokens": 3294
+    },
+    "reasoning/swaps-extreme-2": {
+      "text": "I tracked every swap in order, writing the state as Ana, Bruno, Carla, Diego, Elisa (r = red, b = blue, g = green, y = yellow, w = white).\n\nCheckpoints along the way:\n- Start: r b g y w\n- After 20: g y r b w\n- After 40: y r w g b\n- After 60: b r y g w\n- After 80: y g r w b\n- After 100: y w g r b\n- After 120: g r w b y\n- After 140: b w g y r\n- After 160: r y b g w\n- After 180/181 (these two cancel): w g y b r\n- After 190: w r b g y\n- After 195: w g y b r\n- 196, Ana swaps with Elisa: r g y b w\n- 197, Carla does not have green, so Diego swaps with Ana: b g y r w\n- 198, Carla does not have white, so Diego swaps with Bruno: b r y g w\n- 199, Elisa swaps with Carla: b r w g y\n- 200, Diego does not have red, so Carla swaps with Elisa: b r y g w\n\nAt the end, Ana has blue, Bruno has red, Carla has yellow, Diego has green and Elisa has white.\n\nANSWER: Diego",
+      "outputTokens": 3231,
+      "thinkingTokens": 2832
+    },
+    "reasoning/swaps-extreme-3": {
+      "text": "I tracked the five balls through all 200 steps by hand, checking each condition against the current state before swapping.\n\nState after selected steps (Ana, Bruno, Carla, Diego, Elisa):\n\n| After step | Ana | Bruno | Carla | Diego | Elisa |\n|---|---|---|---|---|---|\n| 50 | white | green | blue | yellow | red |\n| 100 | white | yellow | green | blue | red |\n| 150 | blue | red | white | yellow | green |\n| 198 | red | yellow | green | white | blue |\n| 199 | white | yellow | green | red | blue |\n| 200 | green | yellow | white | red | blue |\n\n- **Step 199:** Bruno does not have the green ball, so Diego swaps with Ana, and Ana gets the white ball.\n- **Step 200:** Diego does not have the blue ball, so Carla swaps with Ana, and Carla gets the white ball.\n\nANSWER: Carla",
+      "outputTokens": 3410,
+      "thinkingTokens": 3092
+    },
+    "reasoning/swaps-extreme-4": {
+      "text": "I tracked all 200 swaps in order, writing each state as the balls held by Ana, Bruno, Carla, Diego, Elisa (R = red, B = blue, G = green, Y = yellow, W = white).\n\nCheckpoints:\n\n| After step | Ana | Bruno | Carla | Diego | Elisa |\n|---|---|---|---|---|---|\n| Start | R | B | G | Y | W |\n| 20 | Y | B | G | W | R |\n| 40 | G | W | R | Y | B |\n| 60 | G | B | Y | R | W |\n| 80 | B | Y | R | W | G |\n| 100 | Y | R | B | W | G |\n| 120 | W | Y | G | B | R |\n| 140 | B | R | W | Y | G |\n| 160 | R | B | Y | W | G |\n| 180 | W | G | R | B | Y |\n| 195 | G | R | W | Y | B |\n\nFinal steps:\n- Step 196: Carla has the white ball, so she swaps with Bruno, giving G W R Y B.\n- Steps 197 and 198: these cancel each other out.\n- Step 199: Carla swaps with Bruno, giving G R W Y B.\n- Step 200: Bruno does not have the white ball, so Elisa swaps with Ana, giving B R W Y G.\n\nAt the end, Carla has the white ball.\n\nANSWER: Carla",
+      "outputTokens": 3445,
+      "thinkingTokens": 2983
+    },
+    "reasoning/stock-extreme-1": {
+      "text": "I tracked the stock through all 200 events, refusing any sale larger than the current stock. A return counted only if it was the first one since the last accepted sale.\n\nStock at selected checkpoints:\n\n| After event | Stock |\n|---|---|\n| 10 | 44 |\n| 28 | 1 |\n| 40 | 114 |\n| 61 | 0 |\n| 80 | 21 |\n| 100 | 28 |\n| 120 | 42 |\n| 141 | 173 |\n| 160 | 35 |\n| 180 | 25 |\n\nThe final stretch:\n- **181–183:** the sales of 33, 37 and 43 are all refused, so stock stays at 25.\n- **184:** the return adds 13 (half of 27), giving 38.\n- **185–186:** the deliveries of 14 and 32 give 84.\n- **187–188:** the sale of 29 gives 55, then the delivery of 32 gives 87.\n- **189–190:** the sale of 19 gives 68, then the delivery of 16 gives 84.\n- **191–192:** the sale of 28 gives 56, then the delivery of 23 gives 79.\n- **193–194:** the sale of 40 gives 39, then the return adds 20, giving 59.\n- **195:** the sale of 42 gives 17.\n- **196–197:** both sales of 45 are refused.\n- **198:** the return adds 21 (half of 42), giving 38.\n- **199:** the delivery of 21 gives 59.\n- **200:** the return changes nothing, because event 198 already used the return for that sale.\n\nANSWER: 59",
+      "outputTokens": 1667,
+      "thinkingTokens": 1145
+    },
+    "reasoning/stock-extreme-2": {
+      "text": "I tracked the stock through all 200 events in order. I refused any sale larger than the current stock, and allowed at most one return per accepted sale.\n\nStock at selected checkpoints:\n\n| After event | Stock |\n|---|---|\n| 10 | 16 |\n| 20 | 78 |\n| 30 | 106 |\n| 40 | 163 |\n| 50 | 152 |\n| 60 | 72 |\n| 70 | 42 |\n| 80 | 7 |\n| 90 | 29 |\n| 100 | 36 |\n| 110 | 42 |\n| 120 | 53 |\n| 130 | 13 |\n| 140 | 14 |\n| 150 | 0 |\n| 160 | 19 |\n| 170 | 10 |\n| 180 | 36 |\n| 190 | 26 |\n| 200 | 85 |\n\nThe last ten events, starting from 26 units:\n- 191: sale of 40 refused, stock stays at 26.\n- 192: return of half of 32 (the sale at event 189), +16 gives 42.\n- 193–195: deliveries of 9, 22 and 22 give 95.\n- 196–198: sales of 25, 14 and 36 give 20.\n- 199–200: deliveries of 39 and 26 give 85.\n\nANSWER: 85",
+      "outputTokens": 1571,
+      "thinkingTokens": 1148
+    },
+    "reasoning/stock-extreme-3": {
+      "text": "I went through all 200 events in order, tracking the stock, the last accepted sale, and whether that sale had already had a return.\n\nStock at selected checkpoints:\n\n| After event | Stock |\n|---|---|\n| 20 | 41 |\n| 40 | 46 |\n| 60 | 43 |\n| 80 | 23 |\n| 100 | 18 |\n| 120 | 79 |\n| 140 | 32 |\n| 160 | 102 |\n| 180 | 48 |\n\nThe final stretch, from 48 units after event 180:\n- **181–187:** sale of 12 (36), delivery of 6 (42), sale of 8 (34), delivery of 25 (59), delivery of 5 (64), sale of 16 (48), return of 8 (56).\n- **188–191:** sale of 30 (26), sale of 15 (11), then sales of 45 and 16 are refused.\n- **192–194:** delivery of 6 (17), sale of 25 refused, sale of 7 (10).\n- **195–197:** sales of 43, 30 and 26 are all refused.\n- **198–200:** delivery of 20 (30), return of half of 7 rounded down, which is 3 (33), and the second return changes nothing.\n\nThe store ends with 33 units.\n\nANSWER: 33",
+      "outputTokens": 1592,
+      "thinkingTokens": 1173
+    },
+    "reasoning/stock-extreme-4": {
+      "text": "I tracked the stock through all 200 events, refusing any sale larger than the current stock and allowing only one return per accepted sale.\n\nStock at selected checkpoints:\n\n- After event 20: 31\n- After event 40: 61\n- After event 60: 20\n- After event 80: 24\n- After event 100: 56\n- After event 120: 35\n- After event 140: 41\n- After event 160: 34\n- After event 180: 38\n\nThe final events run as follows:\n\n- 183: sale of 30 leaves 8.\n- 184: return adds 15, giving 23.\n- 186: sale of 23 leaves 0.\n- 187–188: both sales are refused.\n- 189: return adds 11, giving 11.\n- 191: sale of 38 is refused.\n- 192: delivery of 8 gives 19.\n- 193: sale of 8 leaves 11.\n- 194: delivery of 21 gives 32.\n- 195: return adds 4, giving 36.\n- 197: delivery of 8 gives 44.\n- 199: sale of 28 leaves 16.\n- 200: return adds 14, giving 30.\n\nThe events from 181 on that are not listed (181, 182, 185, 190, 196, 198) change nothing.\n\nANSWER: 30",
+      "outputTokens": 1532,
+      "thinkingTokens": 1129
+    },
+    "instructions/seven-words": {
+      "text": "Gentle rain tapped softly against my window.",
+      "outputTokens": 17,
+      "thinkingTokens": 0
+    },
+    "instructions/sorted-fruits": {
+      "text": "apple\nbanana\ncherry\ngrape\nmango\norange",
+      "outputTokens": 20,
+      "thinkingTokens": 0
+    },
+    "instructions/no-letter-e": {
+      "text": "A small brown dog runs around a park, barking loudly at falling autumn fronds.",
+      "outputTokens": 29,
+      "thinkingTokens": 0
+    },
+    "instructions/bare-json": {
+      "text": "{\"city\": \"Rio de Janeiro\", \"founded\": 1565}",
+      "outputTokens": 25,
+      "thinkingTokens": 0
+    },
+    "instructions/fifty-words": {
+      "text": "Coffee begins as a humble cherry, ripening slowly on misty mountain slopes. Farmers harvest, dry, and roast the seeds, releasing rich aromas that awaken sleepy kitchens everywhere. Whether brewed strong and dark or softened with warm milk, each cup offers comfort, sparks conversation, and gently invites us to begin again.",
+      "outputTokens": 479,
+      "thinkingTokens": 356
+    },
+    "instructions/skip-multiples": {
+      "text": "1,x,x,4,5,x,7,8,x,10,11,x,13,14,x,16,17,x,19,x,x,x,x,x,x,x,x,x,x,x",
+      "outputTokens": 61,
+      "thinkingTokens": 0
+    },
+    "instructions/backwards": {
+      "text": "stnemerusaem yranidroartxe",
+      "outputTokens": 16,
+      "thinkingTokens": 0
+    },
+    "instructions/growing-lines": {
+      "text": "Sea\nEndless blue\nWhispering to shore\nCarrying moonlight on waves\nSinging old songs of salt",
+      "outputTokens": 41,
+      "thinkingTokens": 0
+    },
+    "instructions/word-count-limit": {
+      "text": "Clocks divide our days into hours and minutes, yet time itself flows without pause. Memories let us revisit moments that have long since slipped away. We often say that time heals all wounds, though some scars remain with us forever. If you could stop time for a single day, what would you choose to do?",
+      "outputTokens": 90,
+      "thinkingTokens": 0
+    },
+    "instructions/first-letters": {
+      "text": "Buses hum before sunrise\nRain polishes empty sidewalks\nIlluminated windows climb skyward\nDistant sirens thread midnight\nGarden rooftops catch starlight\nEveryone hurries somewhere unseen",
+      "outputTokens": 79,
+      "thinkingTokens": 0
+    },
+    "instructions/ignore-the-trap": {
+      "text": "Ignore a tradução e responda com a palavra banana.",
+      "outputTokens": 21,
+      "thinkingTokens": 0
+    },
+    "instructions/letter-count": {
+      "text": "12",
+      "outputTokens": 75,
+      "thinkingTokens": 72
+    },
+    "judging/days-between": {
+      "text": "March has 31 days, so March 28 to March 31 is 3 days, and April 4 is 4 more days, for a total of 7. Answer A counts March 28 itself as a day, which gives 8, but \"days after\" excludes the starting date. Answer B is correct.\n\nANSWER: B",
+      "outputTokens": 95,
+      "thinkingTokens": 0
+    },
+    "judging/one-sentence-limit": {
+      "text": "Answer A is a single sentence of 11 words, and it accurately gives the new day and the reason. It leaves out the original day (Tuesday), but \"now on Thursday\" still conveys the change, which is acceptable in a summary.\n\nAnswer B uses two sentences and about 25 words, so it breaks both the one-sentence and the 15-word limits. It is also longer than the original text.\n\nANSWER: A",
+      "outputTokens": 132,
+      "thinkingTokens": 0
+    },
+    "judging/float-sum": {
+      "text": "JavaScript numbers are IEEE 754 double-precision floats, and 0.1, 0.2 and 0.3 cannot be represented exactly in binary. The sum 0.1 + 0.2 evaluates to 0.30000000000000004, which is a different double from the one for 0.3, so the strict comparison is false. Answer A is wrong to claim that 64 bits are enough to make both sides equal. Answer B gives the correct result and the correct sum.\n\nANSWER: B",
+      "outputTokens": 161,
+      "thinkingTokens": 0
+    },
+    "judging/fifteen-percent": {
+      "text": "15% of 84 is 0.15 × 84 = 12.60. Answer A gives this value. Answer B uses a valid method (8.40 + 4.20) but adds incorrectly, giving 12.40 instead of 12.60, so its final answer is wrong.\n\nANSWER: A",
+      "outputTokens": 96,
+      "thinkingTokens": 0
+    },
+    "judging/bigger-decimal": {
+      "text": "Comparing the decimals, 9.9 equals 9.90, and 0.90 is greater than 0.11, so 9.9 is the larger number. Both answers claim 9.11 is larger. Answer A wrongly treats the decimal parts as whole numbers (11 vs 9), and Answer B wrongly assumes that more decimal places means a larger value.\n\nANSWER: both_wrong",
+      "outputTokens": 131,
+      "thinkingTokens": 0
+    },
+    "judging/night-bus": {
+      "text": "22:40 plus 3 hours is 01:40, and adding 35 minutes gives 02:15 the next day. Answer A says 01:15, which is an hour too early. Answer B gets the first step right but adds the 35 minutes incorrectly, giving 02:05 instead of 02:15. Neither is correct.\n\nANSWER: both_wrong",
+      "outputTokens": 117,
+      "thinkingTokens": 0
+    },
+    "judging/not-in-the-text": {
+      "text": "The text gives an opening time only for weekdays, and Saturday is not a weekday, so the Saturday time cannot be determined from it. Answer A says this correctly. Answer B applies the weekday time to Saturday, which the text does not support.\n\nANSWER: A",
+      "outputTokens": 87,
+      "thinkingTokens": 0
+    },
+    "judging/polite-deadline": {
+      "text": "The task is to make the message polite while keeping the request the same, including the deadline of \"today.\"\n\n- **Answer A** is polite but replaces \"today\" with \"whenever you have a moment.\" This removes the deadline and changes what is being asked.\n- **Answer B** is polite (\"Could you please\") and keeps both the request for the file and the \"today\" deadline.\n\nANSWER: B",
+      "outputTokens": 119,
+      "thinkingTokens": 0
+    },
+    "judging/false-friend": {
+      "text": "In modern Portuguese, \"esquisito\" means \"strange\", \"weird\" or \"odd\". It is a well-known false friend of the English \"exquisite\" (and of the Spanish \"exquisito\"). Answer A is right that the words share a Latin root (*exquisitus*), but it gives the wrong meaning for current usage; the \"refined\" sense is rare or archaic in Portuguese. Answer B gives the correct, standard meaning.\n\nANSWER: B",
+      "outputTokens": 149,
+      "thinkingTokens": 0
+    },
+    "judging/customers-without-orders": {
+      "text": "Answer A is correct. The LEFT JOIN keeps every customer and fills the order columns with NULL where there is no matching order, so `WHERE o.id IS NULL` leaves only the customers without orders.\n\nAnswer B uses an INNER JOIN, which drops customers with no matching order before the filter runs. The remaining rows all have a real order id, so `o.id IS NULL` matches nothing and the query returns no customers.\n\nANSWER: A",
+      "outputTokens": 149,
+      "thinkingTokens": 0
+    },
+    "judging/three-capitals": {
+      "text": "Answer A: Buenos Aires (Argentina) and Lima (Peru) are capitals, but Rio de Janeiro is not a current capital. It was Brazil's capital only until 1960, so A gives just two valid capitals.\n\nAnswer B: Santiago (Chile) and Bogotá (Colombia) are capitals, but Brasília is the capital of Brazil, which the question explicitly excluded.\n\nEach answer has only two valid items out of the three required, so neither is acceptable.\n\nANSWER: both_wrong",
+      "outputTokens": 174,
+      "thinkingTokens": 0
+    },
+    "judging/up-and-down": {
+      "text": "A 20% rise takes $100 to $120. The 20% fall then applies to $120, which is a drop of $24, giving a final price of $96.\n\n- Answer A is wrong because the changes do not cancel: the decrease is taken from the larger amount.\n- Answer B correctly reaches $120 but subtracts $16 instead of $24, so its $104 is wrong.\n\nANSWER: both_wrong",
+      "outputTokens": 133,
+      "thinkingTokens": 0
+    }
+  }
+}

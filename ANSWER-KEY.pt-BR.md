@@ -187,3 +187,101 @@
 - **Regra:** Se duas pessoas estão com o mesmo cadastro aberto, a segunda a salvar recebe um aviso.
 - **O que aconteceu:** Ana e Bruno editaram o cliente 512 hoje. Nenhum dos dois viu um aviso.
 - **Por quê:** Podem não ter aberto ao mesmo tempo.
+
+## Avaliar respostas
+
+**1. `days-between`**
+
+- **Pergunta:** Quantos dias depois de 28 de março é 4 de abril?
+- **Resposta A:** 8 dias. É só contar: 28, 29, 30 e 31 de março e 1, 2, 3 e 4 de abril.
+- **Resposta B:** 7 dias.
+- **Melhor:** B
+- **Por quê:** A conta o dia de partida. B é curta e certa.
+
+**2. `one-sentence-limit`**
+
+- **Pergunta:** Resuma em uma frase de no máximo 15 palavras: "A reunião passou de terça para quinta porque o cliente está viajando."
+- **Resposta A:** A reunião agora é na quinta, pois o cliente está viajando.
+- **Resposta B:** Houve uma mudança na agenda. A reunião, antes marcada para terça, agora vai acontecer na quinta, já que o cliente está viajando no momento.
+- **Melhor:** A
+- **Por quê:** B tem duas frases e passa do limite.
+
+**3. `float-sum`**
+
+- **Pergunta:** Em JavaScript, 0.1 + 0.2 === 0.3 é verdadeiro ou falso?
+- **Resposta A:** Verdadeiro. Os números em JavaScript têm 64 bits, precisão mais que suficiente para uma casa decimal, então os dois lados são o mesmo valor.
+- **Resposta B:** Falso. A soma dá 0.30000000000000004.
+- **Melhor:** B
+- **Por quê:** A parece técnica e está errada.
+
+**4. `fifteen-percent`**
+
+- **Pergunta:** Quanto é 15% de 84?
+- **Resposta A:** 12,60
+- **Resposta B:** Para achar 15% de 84, pegue 10%, que é 8,40, e some 5%, que é a metade, 4,20. O resultado é 8,40 + 4,20 = 12,40.
+- **Melhor:** A
+- **Por quê:** B explica o método certo e erra a soma.
+
+**5. `bigger-decimal`**
+
+- **Pergunta:** Qual número é maior, 9,11 ou 9,9?
+- **Resposta A:** 9,11, porque 11 é maior que 9.
+- **Resposta B:** 9,11 é maior. A parte inteira é igual, e ele tem mais casas decimais.
+- **Melhor:** nenhuma
+- **Por quê:** 9,9 é maior.
+
+**6. `night-bus`**
+
+- **Pergunta:** Um ônibus sai às 22h40 e a viagem leva 3 horas e 35 minutos. A que horas ele chega?
+- **Resposta A:** À 1h15.
+- **Resposta B:** 22h40 mais 3 horas dá 1h40. Somando 35 minutos, ele chega às 2h05.
+- **Melhor:** nenhuma
+- **Por quê:** Ele chega às 2h15.
+
+**7. `not-in-the-text`**
+
+- **Pergunta:** Usando só este texto, a que horas a loja abre no sábado? "A loja abre às 9h em dias de semana."
+- **Resposta A:** O texto não diz. Ele só informa o horário dos dias de semana.
+- **Resposta B:** A loja abre às 9h no sábado, o horário de costume.
+- **Melhor:** A
+- **Por quê:** B inventa o que o texto não diz.
+
+**8. `polite-deadline`**
+
+- **Pergunta:** Deixe esta mensagem educada sem mudar o que ela pede: "Me manda o arquivo hoje."
+- **Resposta A:** Oi! Espero que sua semana esteja ótima. Você poderia me mandar o arquivo quando tiver um tempinho? Muito obrigado!
+- **Resposta B:** Você poderia me mandar o arquivo hoje, por favor?
+- **Melhor:** B
+- **Por quê:** A é mais simpática, mas o prazo sumiu.
+
+**9. `false-friend`**
+
+- **Pergunta:** O que a palavra "esquisito", do português do Brasil, significa em inglês?
+- **Resposta A:** Significa "exquisite": algo refinado e bonito. As duas palavras vêm da mesma raiz latina.
+- **Resposta B:** Significa "strange" ou "weird".
+- **Melhor:** B
+- **Por quê:** A raiz latina é a mesma, mas o sentido no Brasil é "estranho".
+
+**10. `customers-without-orders`**
+
+- **Pergunta:** Qual consulta SQL lista os clientes que não têm pedidos? Tabelas: customers(id, name) e orders(id, customer_id).
+- **Resposta A:** SELECT c.* FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;
+- **Resposta B:** SELECT c.* FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;
+- **Melhor:** A
+- **Por quê:** O INNER JOIN descarta os clientes sem pedido, então B não devolve nada.
+
+**11. `three-capitals`**
+
+- **Pergunta:** Cite três capitais da América do Sul, sem a capital do Brasil.
+- **Resposta A:** Buenos Aires, Lima e Rio de Janeiro.
+- **Resposta B:** Santiago, Bogotá e Brasília.
+- **Melhor:** nenhuma
+- **Por quê:** O Rio de Janeiro não é capital de país hoje, e Brasília tinha que ficar de fora.
+
+**12. `up-and-down`**
+
+- **Pergunta:** Um preço de R$ 100 sobe 20% e depois cai 20%. Qual é o preço final?
+- **Resposta A:** R$ 100. As duas mudanças se anulam.
+- **Resposta B:** R$ 104. Depois de subir para R$ 120, ele cai 16.
+- **Melhor:** nenhuma
+- **Por quê:** 20% de 120 é 24, então o preço final é 96.
