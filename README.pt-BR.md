@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml)
 
-**Este é um piloto.** Um estudo maior, com o plano escrito antes de qualquer teste, está sendo preparado.
+**Este foi o piloto.** O [estudo maior](https://github.com/arthurribettm/ai-qa-field-study/blob/main/README.pt-BR.md), com o plano escrito antes de qualquer teste, já saiu.
 
 Um benchmark pequeno que fiz para comparar modelos de IA no trabalho que me interessa: raciocinar, seguir instruções, avaliar respostas e achar defeitos. Todas as perguntas existem em inglês e português.
 

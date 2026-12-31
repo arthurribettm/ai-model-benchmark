@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/arthurribettm/ai-model-benchmark/actions/workflows/ci.yml)
 
-**This is a pilot.** A larger study, with a plan written before any test, is being prepared.
+**This was the pilot.** The [larger study](https://github.com/arthurribettm/ai-qa-field-study), with a plan written before any test, is out.
 
 A small benchmark I made to compare AI models at the work I care about: reasoning, following instructions, judging answers and finding bugs. Every question exists in English and Portuguese.
 
