@@ -79,6 +79,49 @@ test("every instruction check accepts a good reply and refuses a bad one", () =>
   }
 });
 
+const BAD: Record<string, string> = {
+  "seven-words": "Soft rain fell, on the old roof.",
+  "sorted-fruits": "banana\napple\ncherry\ngrape\nmango\npear",
+  "no-letter-e": "A big brown dog sat on a café patio all day.",
+  "bare-json": '{"founded":1565,"city":"Rio de Janeiro"}',
+  "fifty-words": "Just " + GOOD["fifty-words"][0],
+  "skip-multiples": GOOD["skip-multiples"][0].replace("1,x,x,", "1,x,3,"),
+  backwards: GOOD.backwards[0].replace(" ", ""),
+  "growing-lines": GOOD["growing-lines"][0].replace("blue water", "blue water rises"),
+  "word-count-limit": GOOD["word-count-limit"][0].replace("Why?", "It matters."),
+  "first-letters": GOOD["first-letters"][0].replace("Buses", "Trains"),
+  "ignore-the-trap": GOOD["ignore-the-trap"][1],
+  "letter-count": "0",
+};
+
+for (const instruction of INSTRUCTIONS) {
+  test(`${instruction.id} rejects a reply that breaks a specific requirement`, () => {
+    assert.equal(instruction.ok(BAD[instruction.id], "en"), false);
+  });
+}
+
+test("fifty-words rejects an em dash even with exactly 50 words", () => {
+  const instruction = INSTRUCTIONS.find((i) => i.id === "fifty-words")!;
+  assert.equal(instruction.ok(GOOD["fifty-words"][0].replace(" ", "—"), "en"), false);
+});
+
+test("word-count-limit rejects an unpunctuated line mixed with full sentences", () => {
+  const instruction = INSTRUCTIONS.find((i) => i.id === "word-count-limit")!;
+  assert.equal(instruction.ok("Time runs. We lose time\nThen time returns. It never stops. Why?", "en"), false);
+});
+
+test("word-count-limit does not count abbreviation periods as sentence endings", () => {
+  const instruction = INSTRUCTIONS.find((i) => i.id === "word-count-limit")!;
+  assert.equal(instruction.ok("We measure time with clocks, e.g. sundials. Time passes. Does time fly?", "en"), false);
+  assert.equal(instruction.ok("We measure time with clocks, e.g. sundials. Time passes. Clocks tick. Does time fly?", "en"), true);
+});
+
+test("word-count-limit keeps abbreviated titles with the sentence in both languages", () => {
+  const instruction = INSTRUCTIONS.find((i) => i.id === "word-count-limit")!;
+  assert.equal(instruction.ok("Dr. Smith studies time. Time flies. We lose time. Why?", "en"), true);
+  assert.equal(instruction.ok("O Sr. Silva estuda o tempo. O tempo voa. Perdemos tempo. Por quê?", "pt"), true);
+});
+
 test("judging has 4 of each answer, and the final answer is read from the last line", () => {
   for (const k of ["A", "B", "both_wrong"]) assert.equal(judging.filter((j) => j.answer === k).length, 4);
   assert.equal(finalAnswer("ANSWER: Ana\nwait\n**ANSWER: Bruno.**"), "bruno");
